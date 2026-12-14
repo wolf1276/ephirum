@@ -956,9 +956,9 @@
     "semantic_hash": ""
   },
   "docs/six-player-release.md": {
-    "mtime": 1797274219.1839373,
-    "seen": 1797274296.795084,
-    "ast_hash": "e659cfb86a8b56ff54c13262a026524a",
+    "mtime": 1797274391.4772384,
+    "seen": 1797274392.026275,
+    "ast_hash": "97215dc21a1bbdee7c72c1c1929df0df",
     "semantic_hash": ""
   },
   "docs/evidence/six-bots-results-390.png": {
@@ -983,6 +983,12 @@
     "mtime": 1797273020.299096,
     "seen": 1797274296.7951076,
     "ast_hash": "86b74c6759110e4cbdabe07b5b4c753e",
+    "semantic_hash": ""
+  },
+  "zama/deployments/browser-six-replay.json": {
+    "mtime": 1797274391.4762385,
+    "seen": 1797274392.0262256,
+    "ast_hash": "f9da4aa49173a6bdddeb38a416a16837",
     "semantic_hash": ""
   }
 }

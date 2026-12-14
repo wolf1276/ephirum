@@ -90,3 +90,9 @@ Live browser execution exposed two bugs that local mocks had missed: SDK uint8 v
 At Sepolia block 12337699, the seven approved test wallets retained **0.049409911176859546 ETH total** from the original 0.05 ETH budget, including internal funding transfers. [Balance snapshot](../zama/deployments/six-test-balances.json). No further match transaction worker is running.
 
 Winner payout and wallet-extension UX were not exercised: the completed demo ended in a draw, and browser signing used the local signer bridge. Arena 2 remains a dedicated QA match at round 3; arena 1 is the completed replay-verified demo.
+
+### Hosted replay verification
+
+The hosted arena-1 Replay button completed the same proof/rule verification in a real browser: five rounds, 22 proof batches, terminal draw, zero transaction requests. [Structured browser result](../zama/deployments/browser-six-replay.json). This check used the already revealed terminal transcripts and did not submit redundant reveal transactions.
+
+Final source validation: 89 contract tests and contract typecheck; 69 frontend unit tests and frontend typecheck/build; the last full browser run passed 60 tests, followed by 11 focused room tests covering the final compact desktop/390px HUD layout. Final hosted HTTP/bot-results/invite/inline-invalid checks passed at both widths.

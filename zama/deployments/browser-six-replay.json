@@ -1,0 +1,15 @@
+[
+  {
+    "roomCode": "E6-1-01",
+    "seat": 4,
+    "account": "0x1858DCFa0AEf758ed797d88d9622ddDCd5da10E0",
+    "report": {
+      "roundsVerified": 5,
+      "proofBatchesVerified": 22,
+      "terminalPhase": 8,
+      "outcome": 7
+    },
+    "writeTransactions": 0,
+    "writesRejected": 0
+  }
+]

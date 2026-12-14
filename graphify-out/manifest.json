@@ -872,9 +872,9 @@
     "semantic_hash": ""
   },
   "app/scripts/six-match.mjs": {
-    "mtime": 1797274145.6440823,
-    "seen": 1797274296.7949705,
-    "ast_hash": "57c83d233968aeaac16eac9586ca4249",
+    "mtime": 1797276331.330096,
+    "seen": 1797276571.083642,
+    "ast_hash": "407f1368797b638e8128d24ea9d826c7",
     "semantic_hash": ""
   },
   "zama/deployments/sepolia-six.json": {
@@ -896,21 +896,21 @@
     "semantic_hash": ""
   },
   "app/scripts/check-hosted-six.mjs": {
-    "mtime": 1797271215.2806506,
-    "seen": 1797271491.4777362,
-    "ast_hash": "4e01779c9f0ecadb37c9bf0750063d6d",
+    "mtime": 1797275379.1696475,
+    "seen": 1797276571.0836372,
+    "ast_hash": "c9bbe582b9eb9992c2996adab73a766c",
     "semantic_hash": ""
   },
   "app/scripts/check-create-room-six.mjs": {
-    "mtime": 1797272821.4782026,
-    "seen": 1797274296.7949648,
-    "ast_hash": "79d0aa92fc1c6bb327ef6b6c5c6d03b7",
+    "mtime": 1797275379.1696475,
+    "seen": 1797276571.083635,
+    "ast_hash": "df076c228398ecb87b16422b6cf606ef",
     "semantic_hash": ""
   },
   "app/scripts/check-live-browser-six.mjs": {
-    "mtime": 1797274145.6440823,
-    "seen": 1797274296.7949684,
-    "ast_hash": "8d452805d61792f4b7eafe1bd69924d1",
+    "mtime": 1797276331.329096,
+    "seen": 1797276571.083638,
+    "ast_hash": "e418d2d2bd8e59e280f80340845ebff7",
     "semantic_hash": ""
   },
   "app/src/lib/zama/decryption-retry.ts": {
@@ -938,27 +938,27 @@
     "semantic_hash": ""
   },
   "zama/deployments/sepolia-six-browser.json": {
-    "mtime": 1797274219.1829374,
-    "seen": 1797274296.7950408,
-    "ast_hash": "b4fa3b646603eb38d12a2d49745eedc7",
+    "mtime": 1797276944.9107556,
+    "seen": 1797276945.5377915,
+    "ast_hash": "aa41a7417e2b1bf446781f14ddde710b",
     "semantic_hash": ""
   },
   "zama/deployments/browser-six-views.json": {
-    "mtime": 1797274219.1839373,
-    "seen": 1797274296.7950382,
-    "ast_hash": "2c2478b979e41bddb6e57043ec947aab",
+    "mtime": 1797276499.0353713,
+    "seen": 1797276571.083712,
+    "ast_hash": "60baba5309bceb0aa2273c62be8a560d",
     "semantic_hash": ""
   },
   "zama/deployments/six-test-balances.json": {
-    "mtime": 1797273801.8003514,
-    "seen": 1797274296.7950432,
-    "ast_hash": "2851ae2bff57f19504e36c7fa3178213",
+    "mtime": 1797276633.9845722,
+    "seen": 1797276945.5377944,
+    "ast_hash": "d51cc89117fb45bef9a2edc4a2a8ae64",
     "semantic_hash": ""
   },
   "docs/six-player-release.md": {
-    "mtime": 1797274391.4772384,
-    "seen": 1797274392.026275,
-    "ast_hash": "97215dc21a1bbdee7c72c1c1929df0df",
+    "mtime": 1797276944.9087555,
+    "seen": 1797276945.5378356,
+    "ast_hash": "0f9c0b90887cedd094264bc0c382c113",
     "semantic_hash": ""
   },
   "docs/evidence/six-bots-results-390.png": {
@@ -968,15 +968,15 @@
     "semantic_hash": ""
   },
   "docs/evidence/six-live-view-1280.png": {
-    "mtime": 1797274219.1839373,
-    "seen": 1797274296.7951057,
-    "ast_hash": "3e28014b3bcc6ba038533443c23c6602",
+    "mtime": 1797276499.0353713,
+    "seen": 1797276571.0837781,
+    "ast_hash": "9ef6309d3e7aa51593976f8fe7bdf81e",
     "semantic_hash": ""
   },
   "docs/evidence/six-live-view-390.png": {
-    "mtime": 1797274219.1829374,
-    "seen": 1797274296.795107,
-    "ast_hash": "188b13a0643043760078dd506d3522a4",
+    "mtime": 1797276499.0353713,
+    "seen": 1797276571.0837789,
+    "ast_hash": "9edc89fe46898f22d5dccceb01f0f407",
     "semantic_hash": ""
   },
   "docs/evidence/six-room-390.png": {
@@ -986,9 +986,51 @@
     "semantic_hash": ""
   },
   "zama/deployments/browser-six-replay.json": {
-    "mtime": 1797274391.4762385,
-    "seen": 1797274392.0262256,
-    "ast_hash": "f9da4aa49173a6bdddeb38a416a16837",
+    "mtime": 1797276521.9219995,
+    "seen": 1797276571.083711,
+    "ast_hash": "2715ad0b1bca988cb42d9b268de2df24",
+    "semantic_hash": ""
+  },
+  "app/scripts/demo-action.ts": {
+    "mtime": 1797275678.6017327,
+    "seen": 1797276571.0836396,
+    "ast_hash": "0fc1a57daa0c67662a417554ca61388f",
+    "semantic_hash": ""
+  },
+  "app/test/demo-action.test.ts": {
+    "mtime": 1797275678.6307323,
+    "seen": 1797276571.0836835,
+    "ast_hash": "bed0f9a9cf7aa555766d53faad92f260",
+    "semantic_hash": ""
+  },
+  "vercel.json": {
+    "mtime": 1797275908.937971,
+    "seen": 1797276571.0837004,
+    "ast_hash": "f421db36afadfd7b5e2b79624edcc83f",
+    "semantic_hash": ""
+  },
+  "zama/deployments/main-production-six.json": {
+    "mtime": 1797276737.1603715,
+    "seen": 1797276945.537787,
+    "ast_hash": "274420015368b1260771db1060b05da7",
+    "semantic_hash": ""
+  },
+  "zama/deployments/final-six-tests.json": {
+    "mtime": 1797276944.9107556,
+    "seen": 1797276945.537785,
+    "ast_hash": "6ad268c492b1413d162d61a78e240cda",
+    "semantic_hash": ""
+  },
+  "zama/deployments/replay-six-arena-2.json": {
+    "mtime": 1797276884.7335362,
+    "seen": 1797276945.537788,
+    "ast_hash": "be97f500372a964a9c55c373fead28d7",
+    "semantic_hash": ""
+  },
+  "zama/deployments/winner-six-runtime.json": {
+    "mtime": 1797276601.0209386,
+    "seen": 1797276945.5377984,
+    "ast_hash": "89ed2bf648ab2f7f4842d71dc4e34a50",
     "semantic_hash": ""
   }
 }

@@ -1,0 +1,34 @@
+{
+  "url": "https://ephirum.vercel.app",
+  "deploymentUrl": "https://ephirum-qbxvct0n4-clarion-fry.vercel.app",
+  "deploymentId": "dpl_3w8N73Grx7kXG3vSsBfxeBqpuGvd",
+  "project": "ephirum",
+  "nodeVersion": "22.x",
+  "rootDirectory": null,
+  "build": "fresh Vercel remote build; app and zama npm ci; app typecheck and vite build",
+  "status": "READY",
+  "browserChecks": [
+    {
+      "width": 1280,
+      "http": 200,
+      "botResults": "pass",
+      "invitePrefill": "pass",
+      "inlineInvalid": "pass",
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "http": 200,
+      "botResults": "pass",
+      "invitePrefill": "pass",
+      "inlineInvalid": "pass",
+      "overflow": false
+    }
+  ],
+  "frontendAsset": {
+    "path": "/assets/index--3biyU4g.js",
+    "sha256": "511972c36784ed45e9518aba36cd8c7cf77f063388cdfe9ecd90545916b1c03a",
+    "reviewedArenaPresent": true,
+    "reviewedTokenPresent": true
+  }
+}

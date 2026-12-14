@@ -1,0 +1,24 @@
+{
+  "chainId": 11155111,
+  "block": 12337922,
+  "arenaId": "2",
+  "phase": 7,
+  "outcome": 6,
+  "prizeClaimed": true,
+  "boardSize": 6,
+  "runtimeIdentity": "both runtime hashes match reviewed deployment",
+  "receipts": [
+    {
+      "label": "round-8-finalize",
+      "hash": "0x770ada1589803bb30b1a374e2b7693e12be48f76952f7a8daaf318bbd6c90177",
+      "blockNumber": 12337901,
+      "status": 1
+    },
+    {
+      "label": "claim-winner-prize",
+      "hash": "0xf32419e7efbeca63962954a3651070da07347642b923f3961814f544d7bdd355",
+      "blockNumber": 12337902,
+      "status": 1
+    }
+  ]
+}

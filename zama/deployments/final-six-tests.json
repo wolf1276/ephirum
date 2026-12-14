@@ -1,0 +1,33 @@
+{
+  "contractTests": {
+    "passed": 89,
+    "command": "npm --prefix zama test"
+  },
+  "frontendUnitTests": {
+    "passed": 70,
+    "command": "npm --prefix app test"
+  },
+  "browserTests": {
+    "passed": 62,
+    "command": "npm --prefix app run test:browser"
+  },
+  "focusedRoomTests": {
+    "passed": 11,
+    "command": "cd app && node --test test/browser/room-flow.test.mjs"
+  },
+  "frontendTypecheck": "passed",
+  "contractTypecheck": "passed",
+  "productionRemoteBuild": "READY",
+  "hostedDesktopAnd390": "passed",
+  "arena1Replay": {
+    "rounds": 5,
+    "proofBatches": 22,
+    "outcome": "draw"
+  },
+  "arena2Replay": {
+    "rounds": 8,
+    "proofBatches": 34,
+    "outcome": "seat 5 wins"
+  },
+  "winnerPayoutTokens": 60
+}

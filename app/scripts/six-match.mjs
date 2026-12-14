@@ -1,3 +1,4 @@
+import { chooseDemoAction } from "./demo-action.ts";
 import { retryDecryption } from "../src/lib/zama/decryption-retry.ts";
 import { createRequire } from "node:module";
 import { Contract, keccak256 } from "ethers";
@@ -39,6 +40,13 @@ export async function runMatch({journal,save,send,wallets,provider,artifact}) {
    journal.arenaId=events[0].args.arenaId.toString();journal.inviteCode=`E6-${BigInt(journal.arenaId).toString(36).toUpperCase()}-${(BigInt(journal.arenaId)%97n).toString().padStart(2,"0")}`;save();
   }
   const id=BigInt(journal.arenaId);
+  const snapshot=async()=>{
+   const floor=Math.max(0,...Object.values(journal.transactions).filter(tx=>tx.status==="confirmed").map(tx=>tx.blockNumber??0));
+   const head=Number(BigInt(await provider.send("eth_blockNumber",[])));
+   const blockTag=Math.max(floor,head);
+   const [state,planning]=await Promise.all([arena.getArena(id,{blockTag}),arena.getPlanningState(id,{blockTag})]);
+   return {state,planning,blockTag};
+  };
   // Join order determines seats. Never assume a parallel transaction's index.
   for(let seat=0;seat<6;seat++){
    const state=await arena.getArena(id);
@@ -62,16 +70,16 @@ export async function runMatch({journal,save,send,wallets,provider,artifact}) {
   if(Number(state.phase)===0)await act("start-live-match",arena,"startArena",[id]);
   const authorizedViews=[];
   for(let iteration=0;iteration<11;iteration++){
-   state=await arena.getArena(id);
+   let current=await snapshot();state=current.state;
    let phase=Number(state.phase);
    if([7,8].includes(phase))break;
    if(phase===3){
-    const preparation=await arena.getViewPreparation(id);
-    const round=Number((await arena.getPlanningState(id)).round)||1;
-    await Promise.all(players.map((player,seat)=>preparation.prepared[seat]?undefined:act(`round-${round}-prepare-${seat}`,arena,"prepareView",[id,seat],player)));
+    const preparation=await arena.getViewPreparation(id,{blockTag:current.blockTag});
+    const nextRound=Number(current.planning.round)||1;
+    await Promise.all(players.map((player,seat)=>preparation.prepared[seat]?undefined:act(`round-${nextRound}-prepare-${seat}`,arena,"prepareView",[id,seat],player)));
+    current=await snapshot();state=current.state;phase=Number(state.phase);
    }
-   const planning=await arena.getPlanningState(id), round=Number(planning.round);
-   state=await arena.getArena(id);phase=Number(state.phase);
+   const planning=current.planning,round=Number(planning.round);
    const deadlineExpired = BigInt((await provider.getBlock("latest")).timestamp) >= planning.deadline;
    if(phase===2 && deadlineExpired) {
     await act(`round-${round}-lock`,arena,"resolveRound",[id,round]);
@@ -84,7 +92,7 @@ export async function runMatch({journal,save,send,wallets,provider,artifact}) {
      if(journal.browserViewsRequired && round===1 && warmInputs) return warmInputs[seat];
      const [snapshot]=await arena.connect(players[seat]).getView(id);
      const [x,y]=await decrypt(seat,[snapshot.ownX,snapshot.ownY]);
-     const action=x<2?2:x>2?4:y<2?3:y>2?1:5;
+     const action=chooseDemoAction(seat,x,y,journal.winnerDemoSeat);
      const input=await sdks[seat].encrypt({contractAddress:arenaAddress,userAddress:players[seat].address,values:[{type:"euint8",value:BigInt(action)}]});
      return input;
     }));
@@ -128,13 +136,13 @@ export async function runMatch({journal,save,send,wallets,provider,artifact}) {
     }
     await act(`round-${round}-lock`,arena,"resolveRound",[id,round]);
    }
-   state=await arena.getArena(id);phase=Number(state.phase);
+   state=(await snapshot()).state;phase=Number(state.phase);
    for(const [stage,method] of [[4,"resolveMove"],[5,"resolveDamage"]]){
     if(phase===stage){
      console.log(`round ${round}: ${method} preflight`);
      const resolution=await arena.getResolutionState(id);
      await Promise.all(players.map((player,seat)=>resolution.done[seat]?undefined:act(`round-${round}-${method}-${seat}`,arena,method,[id,round,seat],player)));
-     phase=Number((await arena.getArena(id)).phase);
+     phase=Number((await snapshot()).state.phase);
     }
    }
    if(phase===6){
@@ -143,25 +151,51 @@ export async function runMatch({journal,save,send,wallets,provider,artifact}) {
     const next=await arena.getArena(id,{blockTag:finalized.blockNumber}), nextPlanning=await arena.getPlanningState(id,{blockTag:finalized.blockNumber});
     journal.roundsVerified??=[];if(!journal.roundsVerified.includes(round))journal.roundsVerified.push(round);
     journal.nextState={phase:Number(next.phase),round:nextPlanning.round.toString()};save();
-    if(journal.browserViewsRequired && journal.browserViewsCaptured) { journal.liveMatch=`browser acceptance round completed; arena PreparingViews round ${nextPlanning.round}`;save();return; }
+    if(journal.browserViewsRequired && journal.browserViewsCaptured && !journal.finishMatch) { journal.liveMatch=`browser acceptance round completed; arena PreparingViews round ${nextPlanning.round}`;save();return; }
    }
   }
-  state=await arena.getArena(id);
+  state=(await snapshot()).state;
   if(![7,8].includes(Number(state.phase)))throw Error("Match did not finish");
   journal.liveMatch="terminal on Sepolia";journal.result=Number((await arena.getResult(id)).outcome);save();
+  if(Number.isInteger(journal.winnerDemoSeat)) {
+   if(Number(state.phase)!==7 || journal.result!==journal.winnerDemoSeat+1)throw Error("Winner demo did not produce the designated survivor");
+   const seat=journal.winnerDemoSeat, winner=players[seat];
+   const balance=async()=>{
+    const handle=await token.confidentialBalanceOf(winner.address);
+    const values=await retryDecryption(()=>sdks[seat].decryption.decryptValues([{encryptedValue:handle,contractAddress:tokenAddress}]));
+    const value=values[handle];
+    if(typeof value!=="bigint" && !(typeof value==="number"&&Number.isSafeInteger(value)) && !(typeof value==="string"&&/^[0-9]+$/.test(value)))throw Error("Invalid token balance plaintext");
+    const amount=BigInt(value);if(amount<0n||amount>=(1n<<64n))throw Error("Invalid token balance range");return amount;
+   };
+   const result=await arena.getResult(id);
+   if(!journal.payout) {
+    if(result.prizeClaimed)throw Error("Prize already claimed without a pre-claim balance record");
+    journal.payout={winner:winner.address,seat,before:(await balance()).toString()};save();
+   }
+   if(!result.prizeClaimed)await act("claim-winner-prize",arena,"claimPrize",[id],winner);
+   const after=await balance(),delta=after-BigInt(journal.payout.before);
+   if(delta!==60_000_000n || !(await arena.getResult(id)).prizeClaimed)throw Error("Winner payout delta or claimed flag mismatch");
+   Object.assign(journal.payout,{after:after.toString(),delta:delta.toString(),verified:true});save();
+   console.log(`Winner payout verified: 60 test tokens to ${winner.address}`);
+  }
+  if(journal.skipRepeatedReplay) return;
+
   for(let round=0;round<=Number((await arena.getPlanningState(id)).round);round++){
    const info=await arena.getTranscriptInfo(id,round);if(!info.exists)continue;
-   const count=Number(info.handleCount);
+   const count=Number(info.handleCount),batches=[];
    for(let start=0;start<count;start+=12){
     const size=Math.min(12,count-start),mask=((1n<<BigInt(size))-1n)<<BigInt(start);
-    if((info.revealedMask&mask)!==mask)await act(`reveal-${round}-${start}`,arena,"requestReplayReveal",[id,round,start,size]);
+    if((info.revealedMask&mask)!==mask)batches.push({start,size});
    }
+   const reveal=({start,size},index)=>act(`reveal-${round}-${start}`,arena,"requestReplayReveal",[id,round,start,size],journal.finishMatch?players[index]:undefined);
+   if(journal.finishMatch)await Promise.all(batches.map(reveal));
+   else for(const batch of batches)await reveal(batch,0);
   }
   const require = createRequire(import.meta.url);
   require("../../zama/node_modules/ts-node").register({project:fileURLToPath(new URL("../../zama/tsconfig.json",import.meta.url)),transpileOnly:true});
   const {createReplayReader,readVerifiedReplay}=require("../../zama/lib/replay-reader.ts");
   const replay=await readVerifiedReplay(createReplayReader(arena),id.toString(),pub);
-  const path=fileURLToPath(new URL("../../zama/deployments/replay-six.json",import.meta.url));
+  const path=fileURLToPath(new URL(id===1n?"../../zama/deployments/replay-six.json":`../../zama/deployments/replay-six-arena-${id}.json`,import.meta.url));
   writeFileSync(path,JSON.stringify(replay,(_,value)=>typeof value==="bigint"?value.toString():value,2)+"\n");
   journal.replay="proofs and 6×6 rules verified";save();
  } catch(error){

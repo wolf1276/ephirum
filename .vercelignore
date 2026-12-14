@@ -1,0 +1,10 @@
+.git
+.vercel
+**/node_modules
+**/.env*
+graphify-out
+docs
+zama/artifacts
+zama/cache
+zama/deployments
+app/dist

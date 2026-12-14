@@ -2,7 +2,9 @@
 
 The original checkout remains at `ef67d2a`; its 24×24 Offline Practice engine/maps and the original 8×8 deployment are preserved. Work is isolated in `codex/six-player-sepolia`.
 
-Hosted build: https://ephirum-six-player.vercel.app
+Hosted production: https://ephirum.vercel.app
+
+The main Vercel project now builds from the repository root with both `app` and `zama` dependencies and Node 22. A fresh remote production build completed successfully (`dpl_3w8N73Grx7kXG3vSsBfxeBqpuGvd`), rather than relying only on a local prebuilt upload. The separate six-player hostname remains a validation deployment.
 
 ## Deployment and review
 
@@ -65,7 +67,11 @@ Browser coverage includes desktop and 390px mobile, both Play choices, bot resul
 
 `app/scripts/check-create-room-six.mjs` created arena **2** through the real hosted wallet flow. Both clipboard operations and a separate friend page’s prefill passed at 390px; see [browser-six-creation.json](../zama/deployments/browser-six-creation.json). The browser signer bridge keeps keys in the local Node process, checks Sepolia and the exact allowed action, and journals the signed transaction hash before broadcast. This is not a browser extension test.
 
-A separate arena-2 browser acceptance round is recorded in [sepolia-six-browser.json](../zama/deployments/sepolia-six-browser.json). It completed two real rounds, including the round captured below, and is intentionally paused at PreparingViews for round 3. This QA arena is not presented as a finished match. Its dedicated test-token deposits remain subject to the contract’s inactivity recovery/refund rules; there are no pending broadcasts or background match workers.
+Arena **2**, code **E6-2-02**, is also finished: eight real rounds, sole survivor seat 5, and a verified **60 test-token** prize transfer. Its terminal replay verified **8 rounds and 34 proof batches**. [Winner replay JSON](../zama/deployments/replay-six-arena-2.json). The controlled acceptance inputs let the other seats converge and wait while seat 5 attacks; these are real encrypted moves and the unchanged simultaneous-turn rules. [Transaction journal and encrypted-balance payout evidence](../zama/deployments/sepolia-six-browser.json).
+
+- [Round 8 terminal receipt](https://sepolia.etherscan.io/tx/0x770ada1589803bb30b1a374e2b7693e12be48f76952f7a8daaf318bbd6c90177)
+- [Winner prize receipt](https://sepolia.etherscan.io/tx/0xf32419e7efbeca63962954a3651070da07347642b923f3961814f544d7bdd355)
+- Winner: `0xACDD6f4D9Bc382a9b46685180699bC2b870A4F1E`; authorized token balance rose from 180,000,000 to 240,000,000 base units; onchain `prizeClaimed` is true.
 
 ## Limits and reproduction
 
@@ -76,9 +82,9 @@ A separate arena-2 browser acceptance round is recorded in [sepolia-six-browser.
 
 ### Real hosted private-view acceptance
 
-Two separate browser contexts on the hosted build connected approved test seats 4 and 5 to arena 2. Both returned a valid Sepolia decryption signature and rendered a real 36-tile authorized canvas in round 2: 1280px desktop and 390px mobile. The bridge returned real public-RPC data and signed only the arena-scoped `UserDecryptRequestVerification`; it rejected transaction dispatch. Both contexts recorded zero writes. This is real relayer/onchain/view rendering evidence, not a mocked chain state, but it does not test a wallet extension. [Structured result](../zama/deployments/browser-six-views.json).
+Two separate browser contexts on the hosted build connected approved test seats 4 and 5 to arena 2. Both returned a valid Sepolia decryption signature and rendered a real 36-tile authorized canvas in round 4 on the main production site: 1280px desktop and 390px mobile. The bridge returned real public-RPC data and signed only the arena-scoped `UserDecryptRequestVerification`; it rejected transaction dispatch. Both contexts recorded zero writes. This is real relayer/onchain/view rendering evidence, not a mocked chain state, but it does not test a wallet extension. [Structured result](../zama/deployments/browser-six-views.json).
 
-The unedited live captures below precede the final compact HUD spacing pass. Final CSS layout checks verify all six action buttons remain in the viewport at both widths, with touch targets at least 44px and a HUD under 240px high.
+The unedited live captures below show the compact HUD on the main production site. CSS layout checks verify all six action buttons remain in the viewport at both widths, with touch targets at least 44px and a HUD under 240px high.
 
 - [Desktop authorized capture](evidence/six-live-view-1280.png)
 - [390px authorized capture](evidence/six-live-view-390.png)
@@ -87,12 +93,27 @@ Live browser execution exposed two bugs that local mocks had missed: SDK uint8 v
 
 ### Budget and remaining limits
 
-At Sepolia block 12337699, the seven approved test wallets retained **0.049409911176859546 ETH total** from the original 0.05 ETH budget, including internal funding transfers. [Balance snapshot](../zama/deployments/six-test-balances.json). No further match transaction worker is running.
+At Sepolia block 12337925, the seven approved test wallets retained **0.048984463957664523 ETH total** from the original 0.05 ETH budget, including internal funding transfers. Total gas spent is **0.001015536042335477 ETH**. [Balance snapshot](../zama/deployments/six-test-balances.json). No further match transaction worker is running.
 
-Winner payout and wallet-extension UX were not exercised: the completed demo ended in a draw, and browser signing used the local signer bridge. Arena 2 remains a dedicated QA match at round 3; arena 1 is the completed replay-verified demo.
+Winner payout was exercised in arena 2. Wallet-extension UX was not exercised; browser signing used the local signer bridge.
 
 ### Hosted replay verification
 
-The hosted arena-1 Replay button completed the same proof/rule verification in a real browser: five rounds, 22 proof batches, terminal draw, zero transaction requests. [Structured browser result](../zama/deployments/browser-six-replay.json). This check used the already revealed terminal transcripts and did not submit redundant reveal transactions.
+The main production site’s arena-1 Replay button completed the same proof/rule verification in a real browser: five rounds, 22 proof batches, terminal draw, zero transaction requests. [Structured browser result](../zama/deployments/browser-six-replay.json). This check used the already revealed terminal transcripts and did not submit redundant reveal transactions.
 
-Final source validation: 89 contract tests and contract typecheck; 69 frontend unit tests and frontend typecheck/build; the last full browser run passed 60 tests, followed by 11 focused room tests covering the final compact desktop/390px HUD layout. Final hosted HTTP/bot-results/invite/inline-invalid checks passed at both widths.
+Final source validation: 89 contract tests and contract typecheck; 70 frontend unit tests and frontend typecheck/build; the final full browser run passed 62 tests, followed by 11 focused room tests covering the final compact desktop/390px HUD layout. Final hosted HTTP/bot-results/invite/inline-invalid checks passed at both widths.
+
+
+Exact validation commands:
+
+- `npm --prefix zama test` — 89 passed; `npm --prefix zama run typecheck` passed.
+- `npm --prefix app test` — 70 passed; `cd app && npm exec tsc -- --noEmit` passed.
+- `npm --prefix app run test:browser` — final full suite 62 passed; `cd app && node --test test/browser/room-flow.test.mjs` — final focused suite 11 passed.
+- `vercel deploy --prod --yes` — fresh remote install, typecheck and production build READY; Node 22, repository-root configuration.
+- `node app/scripts/check-hosted-six.mjs https://ephirum.vercel.app` — bot results, invite prefill, invalid-code feedback, no overflow at 1280px and 390px.
+- `EPHIRUM_HOSTED_URL=https://ephirum.vercel.app EPHIRUM_TEST_ROOM_CODE=E6-2-02 node app/scripts/check-live-browser-six.mjs` — real authorized views for two distinct seats, zero writes.
+- `EPHIRUM_HOSTED_URL=https://ephirum.vercel.app EPHIRUM_TEST_ROOM_CODE=E6-1-01 EPHIRUM_REPLAY_CHECK=1 node app/scripts/check-live-browser-six.mjs` — real browser replay proof/rule verification, zero writes.
+
+[Main production build evidence](../zama/deployments/main-production-six.json) and [terminal winner/runtime/receipt verification](../zama/deployments/winner-six-runtime.json).
+
+Graphify refreshed successfully after the final source/configuration/documentation batch: local update, cluster-only and tree generation all exited successfully; `chooseDemoAction` resolved to its new source file.

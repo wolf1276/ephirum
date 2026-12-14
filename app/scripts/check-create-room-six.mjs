@@ -3,7 +3,7 @@ import {JsonRpcProvider,Wallet,Transaction,Interface} from "ethers";
 import {readFileSync,writeFileSync,existsSync} from "node:fs";
 import {fileURLToPath} from "node:url";
 import assert from "node:assert/strict";
-const base="https://ephirum-six-player.vercel.app",arena="0x168339078Cb3A31196C732Db6252218836749f78";
+const base=process.env.EPHIRUM_HOSTED_URL??"https://ephirum.vercel.app",arena="0x168339078Cb3A31196C732Db6252218836749f78";
 const root=fileURLToPath(new URL("../../",import.meta.url)),path=`${root}zama/deployments/browser-six-creation.json`;
 const provider=new JsonRpcProvider("https://ethereum-sepolia-rpc.publicnode.com");
 const wallet=new Wallet(JSON.parse(readFileSync("/home/ahir/.local/share/ephirum/sepolia-six-player/signers.json","utf8")).wallets[1].privateKey,provider);

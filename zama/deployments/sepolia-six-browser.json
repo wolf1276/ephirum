@@ -728,15 +728,1733 @@
       "recordedAt": "2026-12-14T18:41:15.781Z",
       "blockNumber": 12337690,
       "gasUsed": "416612"
+    },
+    "round-3-prepare-0": {
+      "hash": "0x410d019b7ed021695ac2780ab9f59d583f81d39d09d5486e7aa00cb50c6b84d6",
+      "from": "0xA74Cc57C711A862A53b19925FbBe5316cEABE66E",
+      "nonce": 45,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:08:21.259Z",
+      "blockNumber": 12337819,
+      "gasUsed": "6303452"
+    },
+    "round-3-prepare-1": {
+      "hash": "0x9952d9552baffad74564ca709070f592b7178c04ff2838857b67a1cc57bb86fd",
+      "from": "0x5699aCD564459b72d5773E257F6d9498E1b158c9",
+      "nonce": 33,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:08:21.260Z",
+      "blockNumber": 12337819,
+      "gasUsed": "6205640"
+    },
+    "round-3-prepare-2": {
+      "hash": "0x65670769a9269f65e44651ea83114dd8d02129b938252654abf44a393e247c2c",
+      "from": "0x3bEDB46e747717F28668946AaA4DaAC5e6B244D8",
+      "nonce": 34,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:08:21.261Z",
+      "blockNumber": 12337819,
+      "gasUsed": "6205640"
+    },
+    "round-3-prepare-3": {
+      "hash": "0xd05bfa5f4a3d32f22f575a78b22c06785ed17cf22fb85b265f509ba6f18a67d2",
+      "from": "0xd2fDC02166C1961b375d538EeB94a46CBA197d1E",
+      "nonce": 33,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:08:21.262Z",
+      "blockNumber": 12337819,
+      "gasUsed": "6205640"
+    },
+    "round-3-prepare-4": {
+      "hash": "0x2f4a6479286ab605199ddc1d6680315c7a598b17e76d5dc2a63624e8d8a159a4",
+      "from": "0x1858DCFa0AEf758ed797d88d9622ddDCd5da10E0",
+      "nonce": 33,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:08:21.262Z",
+      "blockNumber": 12337819,
+      "gasUsed": "6331650"
+    },
+    "round-3-prepare-5": {
+      "hash": "0x7f0f5fe3610be915b550d39c6d42ad07b1e9b605013e0c3726da4886339ddbfd",
+      "from": "0xACDD6f4D9Bc382a9b46685180699bC2b870A4F1E",
+      "nonce": 33,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:08:21.264Z",
+      "blockNumber": 12337819,
+      "gasUsed": "6205640"
+    },
+    "round-3-submit-0": {
+      "hash": "0x3d8606eb65ec35d279dd94460a2bea72b3e920cd10d4c6a9c16535a531ee3d77",
+      "from": "0xA74Cc57C711A862A53b19925FbBe5316cEABE66E",
+      "nonce": 46,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:08:57.687Z",
+      "blockNumber": 12337822,
+      "gasUsed": "445885"
+    },
+    "round-3-submit-1": {
+      "hash": "0x7eb4dd0a2508f040c8604dcf15dee2b776587917419f905834a4ec9d292edb53",
+      "from": "0x5699aCD564459b72d5773E257F6d9498E1b158c9",
+      "nonce": 34,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:08:57.688Z",
+      "blockNumber": 12337822,
+      "gasUsed": "448223"
+    },
+    "round-3-submit-2": {
+      "hash": "0xdc0b7f2fd491ba5c521548960e9e290629730b79b6a32188fd136436e998f896",
+      "from": "0x3bEDB46e747717F28668946AaA4DaAC5e6B244D8",
+      "nonce": 35,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:08:57.689Z",
+      "blockNumber": 12337822,
+      "gasUsed": "548385"
+    },
+    "round-3-submit-3": {
+      "hash": "0xb3e78d13f11cb38255dd36822a6c70ac51296b8efe21ce5bf7ea9398be724646",
+      "from": "0xd2fDC02166C1961b375d538EeB94a46CBA197d1E",
+      "nonce": 34,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:08:57.689Z",
+      "blockNumber": 12337822,
+      "gasUsed": "452711"
+    },
+    "round-3-submit-4": {
+      "hash": "0x6302f9484d581b44ca25cb40a56d6e0eedc092a0c6dc6d1d563a94f88ff186b1",
+      "from": "0x1858DCFa0AEf758ed797d88d9622ddDCd5da10E0",
+      "nonce": 34,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:08:57.690Z",
+      "blockNumber": 12337822,
+      "gasUsed": "454925"
+    },
+    "round-3-submit-5": {
+      "hash": "0x0a926e7e99d24beeb163682bf0bb3f24dbd5136df10a7d242e14295b4e5d2692",
+      "from": "0xACDD6f4D9Bc382a9b46685180699bC2b870A4F1E",
+      "nonce": 34,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:08:57.691Z",
+      "blockNumber": 12337822,
+      "gasUsed": "457175"
+    },
+    "round-3-lock": {
+      "hash": "0xe52688929fcea317f685df2503fe71362cbc6a64f827b170a62477cee12d2c1d",
+      "from": "0xA74Cc57C711A862A53b19925FbBe5316cEABE66E",
+      "nonce": 47,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:09:06.330Z",
+      "blockNumber": 12337823,
+      "gasUsed": "2933235"
+    },
+    "round-3-resolveMove-0": {
+      "hash": "0xeabb28e5f4dd4170567b483af1ee2d88b8419a7077f28dafc4e8e55a79b2fd84",
+      "from": "0xA74Cc57C711A862A53b19925FbBe5316cEABE66E",
+      "nonce": 48,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:09:19.509Z",
+      "blockNumber": 12337824,
+      "gasUsed": "1004373"
+    },
+    "round-3-resolveMove-1": {
+      "hash": "0x2e6267ace9bd30364b849ea37918c282f4bd8abb3fccaa43be7eacc8515d539b",
+      "from": "0x5699aCD564459b72d5773E257F6d9498E1b158c9",
+      "nonce": 35,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:09:19.510Z",
+      "blockNumber": 12337824,
+      "gasUsed": "810303"
+    },
+    "round-3-resolveMove-2": {
+      "hash": "0xff34ee0e31f82ffe614b1dcaaa1b794e44c711706171c7c4ed5c523d501b1798",
+      "from": "0x3bEDB46e747717F28668946AaA4DaAC5e6B244D8",
+      "nonce": 36,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:09:19.511Z",
+      "blockNumber": 12337824,
+      "gasUsed": "808645"
+    },
+    "round-3-resolveMove-3": {
+      "hash": "0x72a98015d06d8734662c9ce5ed0e58985314cfea36ccd85d877e793722914e63",
+      "from": "0xd2fDC02166C1961b375d538EeB94a46CBA197d1E",
+      "nonce": 35,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:09:19.512Z",
+      "blockNumber": 12337824,
+      "gasUsed": "808645"
+    },
+    "round-3-resolveMove-4": {
+      "hash": "0x1f11eba362c94b71cd664082bca5fd896fcd07acaddc4fd93dcb07b7c676fc93",
+      "from": "0x1858DCFa0AEf758ed797d88d9622ddDCd5da10E0",
+      "nonce": 35,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:09:19.512Z",
+      "blockNumber": 12337824,
+      "gasUsed": "808645"
+    },
+    "round-3-resolveMove-5": {
+      "hash": "0x827eb51f115584870a924add9355e79bbe95f6b74894ae76b0c21115fbabe75b",
+      "from": "0xACDD6f4D9Bc382a9b46685180699bC2b870A4F1E",
+      "nonce": 35,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:09:19.513Z",
+      "blockNumber": 12337824,
+      "gasUsed": "808645"
+    },
+    "round-3-resolveDamage-0": {
+      "hash": "0x149ccc60376c7c828ff8bc32091f135326520dc84e370f0a678fbeb2930856c4",
+      "from": "0xA74Cc57C711A862A53b19925FbBe5316cEABE66E",
+      "nonce": 49,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:09:32.774Z",
+      "blockNumber": 12337825,
+      "gasUsed": "5238209"
+    },
+    "round-3-resolveDamage-1": {
+      "hash": "0xa67b3a5c3e77d76f22cb75eef1206569989d21c39f1e5e3c803e311553ebea16",
+      "from": "0x5699aCD564459b72d5773E257F6d9498E1b158c9",
+      "nonce": 36,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:09:32.775Z",
+      "blockNumber": 12337825,
+      "gasUsed": "2282146"
+    },
+    "round-3-resolveDamage-2": {
+      "hash": "0xb62e08e3e0b761d91fab9537b129535a9340a661fcbb141177c4fb70b50476e1",
+      "from": "0x3bEDB46e747717F28668946AaA4DaAC5e6B244D8",
+      "nonce": 37,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:09:32.777Z",
+      "blockNumber": 12337825,
+      "gasUsed": "2282146"
+    },
+    "round-3-resolveDamage-3": {
+      "hash": "0xb936b55faeaba3fc50814a7a2aef9af642fb4be9bc9a461ba449d573dd49375f",
+      "from": "0xd2fDC02166C1961b375d538EeB94a46CBA197d1E",
+      "nonce": 36,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:09:32.778Z",
+      "blockNumber": 12337825,
+      "gasUsed": "2477990"
+    },
+    "round-3-resolveDamage-4": {
+      "hash": "0x5f8c57bbd748470019e1fab7addabaa6a1c3c202fd982e4c7417e10102162334",
+      "from": "0x1858DCFa0AEf758ed797d88d9622ddDCd5da10E0",
+      "nonce": 36,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:09:32.779Z",
+      "blockNumber": 12337825,
+      "gasUsed": "2282146"
+    },
+    "round-3-resolveDamage-5": {
+      "hash": "0x11a5f0befe160622d12351401d1dc60269d1fc3bb515fc1d244c11754485cbf4",
+      "from": "0xACDD6f4D9Bc382a9b46685180699bC2b870A4F1E",
+      "nonce": 36,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:09:32.779Z",
+      "blockNumber": 12337825,
+      "gasUsed": "2282146"
+    },
+    "round-3-finalize": {
+      "hash": "0xbd680731da455750bab43cee8726b46133f7f9e4a4a49c8b5182805022c6c709",
+      "from": "0xA74Cc57C711A862A53b19925FbBe5316cEABE66E",
+      "nonce": 50,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:09:52.100Z",
+      "blockNumber": 12337827,
+      "gasUsed": "416624"
+    },
+    "round-4-prepare-0": {
+      "hash": "0xebfd5a401e454a586635e015a1af77624d34173c8973b25cbf19e128846e89c3",
+      "from": "0xA74Cc57C711A862A53b19925FbBe5316cEABE66E",
+      "nonce": 51,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:10:04.235Z",
+      "blockNumber": 12337828,
+      "gasUsed": "6303452"
+    },
+    "round-4-prepare-1": {
+      "hash": "0x7553bc155ed55696004fa657f8e9ec3851c8048d6730e06909854394365a8383",
+      "from": "0x5699aCD564459b72d5773E257F6d9498E1b158c9",
+      "nonce": 37,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:10:04.236Z",
+      "blockNumber": 12337828,
+      "gasUsed": "6205640"
+    },
+    "round-4-prepare-2": {
+      "hash": "0x8d79d1d01a7d06bc495397babb07b5363f8969aff68d01db8bcb32a61d449085",
+      "from": "0x3bEDB46e747717F28668946AaA4DaAC5e6B244D8",
+      "nonce": 38,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:10:04.239Z",
+      "blockNumber": 12337828,
+      "gasUsed": "6205640"
+    },
+    "round-4-prepare-3": {
+      "hash": "0x378eae1aaba4b3f0a9c10b206736e80611592b10c2ded5eda51f1960a23ad608",
+      "from": "0xd2fDC02166C1961b375d538EeB94a46CBA197d1E",
+      "nonce": 37,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:10:04.240Z",
+      "blockNumber": 12337828,
+      "gasUsed": "6205640"
+    },
+    "round-4-prepare-4": {
+      "hash": "0x83d6924458387f0b5471c5479024210d400536a2b7e757008d62b20164d4eb00",
+      "from": "0x1858DCFa0AEf758ed797d88d9622ddDCd5da10E0",
+      "nonce": 37,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:10:04.240Z",
+      "blockNumber": 12337828,
+      "gasUsed": "6331650"
+    },
+    "round-4-prepare-5": {
+      "hash": "0x505bf47010fe3239871c67c34467bc0ecf1b88858cf629958877cbf511626bbf",
+      "from": "0xACDD6f4D9Bc382a9b46685180699bC2b870A4F1E",
+      "nonce": 37,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:10:04.240Z",
+      "blockNumber": 12337828,
+      "gasUsed": "6205640"
+    },
+    "round-4-submit-0": {
+      "hash": "0xfdee24d7f03f53cb740ff9517310c2efd8e0ded468f897f7f34dbd8ed3527389",
+      "from": "0xA74Cc57C711A862A53b19925FbBe5316cEABE66E",
+      "nonce": 52,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:10:39.506Z",
+      "blockNumber": 12337831,
+      "gasUsed": "543785"
+    },
+    "round-4-submit-1": {
+      "hash": "0xfc2d0670cadfcec45236d4f93875b92e44f216ec2edc04ca1a4a10f3fc4d8935",
+      "from": "0x5699aCD564459b72d5773E257F6d9498E1b158c9",
+      "nonce": 38,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:10:39.507Z",
+      "blockNumber": 12337831,
+      "gasUsed": "448235"
+    },
+    "round-4-submit-2": {
+      "hash": "0x9da198ce06079e50f086a501442142a7c68c8ff1da1dd94986f57ecf6d6132e8",
+      "from": "0x3bEDB46e747717F28668946AaA4DaAC5e6B244D8",
+      "nonce": 39,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:10:39.508Z",
+      "blockNumber": 12337831,
+      "gasUsed": "450449"
+    },
+    "round-4-submit-3": {
+      "hash": "0xdfaca51b2a623c0b6170992d0531d5d636af33847373d6ff3dadc205b80a7a9f",
+      "from": "0xd2fDC02166C1961b375d538EeB94a46CBA197d1E",
+      "nonce": 38,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:10:39.509Z",
+      "blockNumber": 12337831,
+      "gasUsed": "452711"
+    },
+    "round-4-submit-4": {
+      "hash": "0x903259c3effe51f0019c1347de7a73b7d85d0460e4ccfe7e08c43876a6747961",
+      "from": "0x1858DCFa0AEf758ed797d88d9622ddDCd5da10E0",
+      "nonce": 38,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:10:39.510Z",
+      "blockNumber": 12337831,
+      "gasUsed": "454949"
+    },
+    "round-4-submit-5": {
+      "hash": "0x720f5ac5ca8471e627ee85271c1d7f358c76a82c00742a387736989d17bf7c2d",
+      "from": "0xACDD6f4D9Bc382a9b46685180699bC2b870A4F1E",
+      "nonce": 38,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:10:39.511Z",
+      "blockNumber": 12337831,
+      "gasUsed": "457187"
+    },
+    "round-4-lock": {
+      "hash": "0xf284bd573eff36082a5b14daa52d8b014049ae80ea6f317668db94e0fb0e28a6",
+      "from": "0xA74Cc57C711A862A53b19925FbBe5316cEABE66E",
+      "nonce": 53,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:10:52.581Z",
+      "blockNumber": 12337832,
+      "gasUsed": "2933235"
+    },
+    "round-4-resolveMove-0": {
+      "hash": "0x14d835cb46cfeb801cc46e0ed7474518ae20428efa95873c464615432ca8d284",
+      "from": "0xA74Cc57C711A862A53b19925FbBe5316cEABE66E",
+      "nonce": 54,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:11:05.896Z",
+      "blockNumber": 12337833,
+      "gasUsed": "808533"
+    },
+    "round-4-resolveMove-1": {
+      "hash": "0xd2be4b6364436750311f05ebfb9d8d140c4bd6f66d8a761c89e2c52875c1873e",
+      "from": "0x5699aCD564459b72d5773E257F6d9498E1b158c9",
+      "nonce": 39,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:11:05.897Z",
+      "blockNumber": 12337833,
+      "gasUsed": "1004489"
+    },
+    "round-4-resolveMove-2": {
+      "hash": "0x0c321048aec56de63c502814de6a440be268793e8ab7eb10e51bf54668fec136",
+      "from": "0x3bEDB46e747717F28668946AaA4DaAC5e6B244D8",
+      "nonce": 40,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:11:05.899Z",
+      "blockNumber": 12337833,
+      "gasUsed": "810303"
+    },
+    "round-4-resolveMove-3": {
+      "hash": "0x6fd72c274b7bcd6787232d6660e6e858b79975af8f9368ba19a189943eef866b",
+      "from": "0xd2fDC02166C1961b375d538EeB94a46CBA197d1E",
+      "nonce": 39,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:11:05.899Z",
+      "blockNumber": 12337833,
+      "gasUsed": "808645"
+    },
+    "round-4-resolveMove-4": {
+      "hash": "0x93f4518fb7fcc5d6e430817b5c6776b5d1bd06410450c38e87567b457ffe1c7b",
+      "from": "0x1858DCFa0AEf758ed797d88d9622ddDCd5da10E0",
+      "nonce": 39,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:11:05.900Z",
+      "blockNumber": 12337833,
+      "gasUsed": "808645"
+    },
+    "round-4-resolveMove-5": {
+      "hash": "0x93751891e01c2935b1d21931d362e4afe38ff339bded34c66644030fe1a22388",
+      "from": "0xACDD6f4D9Bc382a9b46685180699bC2b870A4F1E",
+      "nonce": 39,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:11:05.901Z",
+      "blockNumber": 12337833,
+      "gasUsed": "808645"
+    },
+    "round-4-resolveDamage-0": {
+      "hash": "0x8d234226e08032953600122e6b9fdc20ee6ba44860ad33527e05b95b31b87e44",
+      "from": "0xA74Cc57C711A862A53b19925FbBe5316cEABE66E",
+      "nonce": 55,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:11:19.582Z",
+      "blockNumber": 12337835,
+      "gasUsed": "5238209"
+    },
+    "round-4-resolveDamage-1": {
+      "hash": "0x931f40c891295e74f6b33882ac2b61cfd5a82cf28cdf13108fd26c3cdfda74a1",
+      "from": "0x5699aCD564459b72d5773E257F6d9498E1b158c9",
+      "nonce": 40,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:11:19.583Z",
+      "blockNumber": 12337835,
+      "gasUsed": "2477986"
+    },
+    "round-4-resolveDamage-2": {
+      "hash": "0x7789d8dc1efb83d80169fbfad2de912cfc03cf96648e5df4520eaa1927fab5b0",
+      "from": "0x3bEDB46e747717F28668946AaA4DaAC5e6B244D8",
+      "nonce": 41,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:11:19.585Z",
+      "blockNumber": 12337835,
+      "gasUsed": "2282146"
+    },
+    "round-4-resolveDamage-3": {
+      "hash": "0x4b3ea9aee8ffb2e106cd26d769f1052cfb5435079c92f51d2cb4238620fe5ee7",
+      "from": "0xd2fDC02166C1961b375d538EeB94a46CBA197d1E",
+      "nonce": 40,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:11:19.586Z",
+      "blockNumber": 12337835,
+      "gasUsed": "2282146"
+    },
+    "round-4-resolveDamage-4": {
+      "hash": "0x446124fb5da332a516e4d7839bbf71ac91c3c540a5e80418be640206883ac33e",
+      "from": "0x1858DCFa0AEf758ed797d88d9622ddDCd5da10E0",
+      "nonce": 40,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:11:19.586Z",
+      "blockNumber": 12337835,
+      "gasUsed": "2282146"
+    },
+    "round-4-resolveDamage-5": {
+      "hash": "0x77421326e503a0775c2a7515a66659bd905e5b0dc006e1cfbcb269fcbaea770c",
+      "from": "0xACDD6f4D9Bc382a9b46685180699bC2b870A4F1E",
+      "nonce": 40,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:11:19.587Z",
+      "blockNumber": 12337835,
+      "gasUsed": "2282146"
+    },
+    "round-4-finalize": {
+      "hash": "0xe063885aad3217d4ccacc20729475aae2e8b1c014aad0c2b65e8c511ed104869",
+      "from": "0xA74Cc57C711A862A53b19925FbBe5316cEABE66E",
+      "nonce": 56,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:11:50.172Z",
+      "blockNumber": 12337837,
+      "gasUsed": "416600"
+    },
+    "round-5-prepare-0": {
+      "hash": "0xea7f9cce622c6c9a2dd8538ebe7d897634f486866e9ba8026e794757f48d0564",
+      "from": "0xA74Cc57C711A862A53b19925FbBe5316cEABE66E",
+      "nonce": 57,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:12:06.192Z",
+      "blockNumber": 12337838,
+      "gasUsed": "6331538"
+    },
+    "round-5-prepare-1": {
+      "hash": "0xd3adf75e0e9b7bc7ca4a70fe445221a98427da68de4bf1f155e84e9c81494f87",
+      "from": "0x5699aCD564459b72d5773E257F6d9498E1b158c9",
+      "nonce": 41,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:12:06.192Z",
+      "blockNumber": 12337838,
+      "gasUsed": "6303560"
+    },
+    "round-5-prepare-2": {
+      "hash": "0x0a4dbc315de1a4b306c9dfd682cce803ab5f2b8143e4d4daaaa4d5195375dc1d",
+      "from": "0x3bEDB46e747717F28668946AaA4DaAC5e6B244D8",
+      "nonce": 42,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:12:06.194Z",
+      "blockNumber": 12337838,
+      "gasUsed": "6205640"
+    },
+    "round-5-prepare-3": {
+      "hash": "0x002a7f3093fba17b9c8d8c60a881cb985fe88ed5d9e8275723eb1a9ad177b24f",
+      "from": "0xd2fDC02166C1961b375d538EeB94a46CBA197d1E",
+      "nonce": 41,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:12:06.195Z",
+      "blockNumber": 12337838,
+      "gasUsed": "6205640"
+    },
+    "round-5-prepare-4": {
+      "hash": "0xd117d2bc159a0760c71f0f8d80b166159ca66e98ce85defd0858dca2def80411",
+      "from": "0x1858DCFa0AEf758ed797d88d9622ddDCd5da10E0",
+      "nonce": 41,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:12:06.196Z",
+      "blockNumber": 12337838,
+      "gasUsed": "6205640"
+    },
+    "round-5-prepare-5": {
+      "hash": "0x95c1e667878af00d91ce556c29eb954ea193e200c6ef503f04b7c8c2bba81c09",
+      "from": "0xACDD6f4D9Bc382a9b46685180699bC2b870A4F1E",
+      "nonce": 41,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:12:06.196Z",
+      "blockNumber": 12337838,
+      "gasUsed": "6205640"
+    },
+    "round-5-submit-0": {
+      "hash": "0x55bbf909f8e43a4bf098f32b1023be2764e775f66193cfdd43f7934372c80d13",
+      "from": "0xA74Cc57C711A862A53b19925FbBe5316cEABE66E",
+      "nonce": 58,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:12:36.836Z",
+      "blockNumber": 12337840,
+      "gasUsed": "445897"
+    },
+    "round-5-submit-1": {
+      "hash": "0xbec560e13350366d80603885106e5accfbff98dd3fd26eeb5dc37b8bc8a6e2a0",
+      "from": "0x5699aCD564459b72d5773E257F6d9498E1b158c9",
+      "nonce": 42,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:12:36.836Z",
+      "blockNumber": 12337840,
+      "gasUsed": "448211"
+    },
+    "round-5-submit-2": {
+      "hash": "0x44e7b7cee65981afe32892bcdcbeb9644d101226a4c27d7792b3646dc065ddde",
+      "from": "0x3bEDB46e747717F28668946AaA4DaAC5e6B244D8",
+      "nonce": 43,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:12:36.838Z",
+      "blockNumber": 12337840,
+      "gasUsed": "450449"
+    },
+    "round-5-submit-3": {
+      "hash": "0x27bb94026199ff2b0d6ace8f1684e6571c9fe5c6cb9d897ab3ec53338faefa7e",
+      "from": "0xd2fDC02166C1961b375d538EeB94a46CBA197d1E",
+      "nonce": 42,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:12:36.839Z",
+      "blockNumber": 12337840,
+      "gasUsed": "452711"
+    },
+    "round-5-submit-4": {
+      "hash": "0x3710593f0aa4f9efe7480552f8f4a36e8c837c2920fb457fd3ead85b3955a355",
+      "from": "0x1858DCFa0AEf758ed797d88d9622ddDCd5da10E0",
+      "nonce": 42,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:12:36.840Z",
+      "blockNumber": 12337840,
+      "gasUsed": "454937"
+    },
+    "round-5-submit-5": {
+      "hash": "0xe0800b14a95a9017213179fab8f62896521114515c44ef77dd62432affd45c46",
+      "from": "0xACDD6f4D9Bc382a9b46685180699bC2b870A4F1E",
+      "nonce": 42,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:12:36.840Z",
+      "blockNumber": 12337840,
+      "gasUsed": "555099"
+    },
+    "round-5-lock": {
+      "hash": "0x2222deede0b06756571aa32ea370a944c21aa29fe28e06c632d0b7b04971084a",
+      "from": "0xA74Cc57C711A862A53b19925FbBe5316cEABE66E",
+      "nonce": 59,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:12:53.092Z",
+      "blockNumber": 12337841,
+      "gasUsed": "2933235"
+    },
+    "round-5-resolveMove-0": {
+      "hash": "0x34f20e7439bfb254ab3033e9c470af4e100546faaac67145cdf87b75bd7b3844",
+      "from": "0xA74Cc57C711A862A53b19925FbBe5316cEABE66E",
+      "nonce": 60,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:13:07.753Z",
+      "blockNumber": 12337842,
+      "gasUsed": "808533"
+    },
+    "round-5-resolveMove-1": {
+      "hash": "0xbc435cdabd0d7624832cb192bbebe3d7fafb4e85590b581c28e285eee7539760",
+      "from": "0x5699aCD564459b72d5773E257F6d9498E1b158c9",
+      "nonce": 43,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:13:07.754Z",
+      "blockNumber": 12337842,
+      "gasUsed": "808645"
+    },
+    "round-5-resolveMove-2": {
+      "hash": "0x22a6c41810aeb180348d8c38dfb622e7328a1f6fdf9199aca654856609cacba4",
+      "from": "0x3bEDB46e747717F28668946AaA4DaAC5e6B244D8",
+      "nonce": 44,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:13:07.756Z",
+      "blockNumber": 12337842,
+      "gasUsed": "810303"
+    },
+    "round-5-resolveMove-3": {
+      "hash": "0x33ee9a0a1198e2a8346511e9a6146ed56729334ea80eb0e5fb822557279fdd87",
+      "from": "0xd2fDC02166C1961b375d538EeB94a46CBA197d1E",
+      "nonce": 43,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:13:07.756Z",
+      "blockNumber": 12337842,
+      "gasUsed": "808645"
+    },
+    "round-5-resolveMove-4": {
+      "hash": "0x8cd95d60df15918905788da293ea611568854c60e07ecb3487b41979749488e5",
+      "from": "0x1858DCFa0AEf758ed797d88d9622ddDCd5da10E0",
+      "nonce": 43,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:13:07.757Z",
+      "blockNumber": 12337842,
+      "gasUsed": "808645"
+    },
+    "round-5-resolveMove-5": {
+      "hash": "0xc4902fda86ee74033bd94a73847a47466d7c3e14230258db9378df6f422c101a",
+      "from": "0xACDD6f4D9Bc382a9b46685180699bC2b870A4F1E",
+      "nonce": 43,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:13:07.757Z",
+      "blockNumber": 12337842,
+      "gasUsed": "1004489"
+    },
+    "round-5-resolveDamage-0": {
+      "hash": "0x4d850b5b6e245bce915019b82c237104c53b94a891aebcc81fb1fcc631a91bf1",
+      "from": "0xA74Cc57C711A862A53b19925FbBe5316cEABE66E",
+      "nonce": 61,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:13:19.041Z",
+      "blockNumber": 12337843,
+      "gasUsed": "5238209"
+    },
+    "round-5-resolveDamage-1": {
+      "hash": "0x3415abd5ce2f9dc81f0c38fbfac8a58157aab8e6c5ba0b1d8e60e91ee72e0dd5",
+      "from": "0x5699aCD564459b72d5773E257F6d9498E1b158c9",
+      "nonce": 44,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:13:19.042Z",
+      "blockNumber": 12337843,
+      "gasUsed": "2282146"
+    },
+    "round-5-resolveDamage-2": {
+      "hash": "0x4198f15e59ecea5af5f31e3c1cab15f3db18aa5fe9b38fc5cab62152e21123be",
+      "from": "0x3bEDB46e747717F28668946AaA4DaAC5e6B244D8",
+      "nonce": 45,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:13:19.043Z",
+      "blockNumber": 12337843,
+      "gasUsed": "2282146"
+    },
+    "round-5-resolveDamage-3": {
+      "hash": "0xedc03d1a8f9c286b233201f717cb1e5abd09dd2c011775e1c2e4aaa08d483ff5",
+      "from": "0xd2fDC02166C1961b375d538EeB94a46CBA197d1E",
+      "nonce": 44,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:13:19.044Z",
+      "blockNumber": 12337843,
+      "gasUsed": "2477990"
+    },
+    "round-5-resolveDamage-4": {
+      "hash": "0xdb3f2d52ab1b954def6601ddf5b2183e4a2a0ae71e62e32ebfefaeb531174a7f",
+      "from": "0x1858DCFa0AEf758ed797d88d9622ddDCd5da10E0",
+      "nonce": 44,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:13:19.044Z",
+      "blockNumber": 12337843,
+      "gasUsed": "2282146"
+    },
+    "round-5-resolveDamage-5": {
+      "hash": "0x2822496c6d90814c1ded9a44d4acd0c98ee69e127c86f07996ec130ed7bc2ee6",
+      "from": "0xACDD6f4D9Bc382a9b46685180699bC2b870A4F1E",
+      "nonce": 44,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:13:19.046Z",
+      "blockNumber": 12337843,
+      "gasUsed": "2282146"
+    },
+    "round-5-finalize": {
+      "hash": "0x3387af57550b45aef302d51f70bd9bccf3c771a2ee1bd0db43d7d194d4ddf96d",
+      "from": "0xA74Cc57C711A862A53b19925FbBe5316cEABE66E",
+      "nonce": 62,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:13:38.874Z",
+      "blockNumber": 12337845,
+      "gasUsed": "416612"
+    },
+    "round-6-prepare-0": {
+      "hash": "0xa217fd72b77e71515eff925e2629de2a653709c3113f5902d8e44154f3590126",
+      "from": "0xA74Cc57C711A862A53b19925FbBe5316cEABE66E",
+      "nonce": 63,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:20:00.731Z",
+      "blockNumber": 12337875,
+      "gasUsed": "6331538"
+    },
+    "round-6-prepare-1": {
+      "hash": "0xeee1700fc484504e010fb4d514cd770a4412fe56f31a13dd70d8d020d2432223",
+      "from": "0x5699aCD564459b72d5773E257F6d9498E1b158c9",
+      "nonce": 45,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:20:00.732Z",
+      "blockNumber": 12337875,
+      "gasUsed": "6303560"
+    },
+    "round-6-prepare-2": {
+      "hash": "0x6d49721cd8105fc861f5729293c04f62dcd6d9f31a105f816b095ea3a40e88e3",
+      "from": "0x3bEDB46e747717F28668946AaA4DaAC5e6B244D8",
+      "nonce": 46,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:20:00.733Z",
+      "blockNumber": 12337875,
+      "gasUsed": "6205640"
+    },
+    "round-6-prepare-3": {
+      "hash": "0xcf0ebc10e68fa0432e1fee24c930905d0250315ab03d16838fd8c79dc58b43ba",
+      "from": "0xd2fDC02166C1961b375d538EeB94a46CBA197d1E",
+      "nonce": 45,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:20:00.734Z",
+      "blockNumber": 12337875,
+      "gasUsed": "6205640"
+    },
+    "round-6-prepare-4": {
+      "hash": "0xc345bc5dce39a70accdca52c3e5b7d954250bcd936e7b701da2a2f7a27aca744",
+      "from": "0x1858DCFa0AEf758ed797d88d9622ddDCd5da10E0",
+      "nonce": 45,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:20:00.735Z",
+      "blockNumber": 12337875,
+      "gasUsed": "6205640"
+    },
+    "round-6-prepare-5": {
+      "hash": "0x297569c5a2bc1723c453c6da6297887fcb823d3c1846354a007bb84bb9bd5506",
+      "from": "0xACDD6f4D9Bc382a9b46685180699bC2b870A4F1E",
+      "nonce": 45,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:20:00.735Z",
+      "blockNumber": 12337875,
+      "gasUsed": "6205640"
+    },
+    "round-6-submit-0": {
+      "hash": "0x7f48b1671f169dcddacbc92733516fc02ce07d675c70337ecabd64384234e77a",
+      "from": "0xA74Cc57C711A862A53b19925FbBe5316cEABE66E",
+      "nonce": 64,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:20:56.950Z",
+      "blockNumber": 12337878,
+      "gasUsed": "445873"
+    },
+    "round-6-submit-1": {
+      "hash": "0x88ff95a70b52aa435dd299cf4892c9a13286c9a8832ebcbe3e886c7d6ccd7aa8",
+      "from": "0x5699aCD564459b72d5773E257F6d9498E1b158c9",
+      "nonce": 46,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:20:56.951Z",
+      "blockNumber": 12337878,
+      "gasUsed": "448223"
+    },
+    "round-6-submit-2": {
+      "hash": "0x49e7989f3c659e120178cff0c3bb0420c0ada553ac87e31d3dadef2bb9bfc5f0",
+      "from": "0x3bEDB46e747717F28668946AaA4DaAC5e6B244D8",
+      "nonce": 47,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:20:56.953Z",
+      "blockNumber": 12337878,
+      "gasUsed": "450473"
+    },
+    "round-6-submit-3": {
+      "hash": "0xb360b1b4a13aeb0bf199b619e9d0abdbb858f3696b6b26c4dc87605f34345e68",
+      "from": "0xd2fDC02166C1961b375d538EeB94a46CBA197d1E",
+      "nonce": 46,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:20:56.953Z",
+      "blockNumber": 12337878,
+      "gasUsed": "452711"
+    },
+    "round-6-submit-4": {
+      "hash": "0x6ff6376fc76338df8d81e8f5766af516e3c2fba03bf67c1a6adb093cdc791a09",
+      "from": "0x1858DCFa0AEf758ed797d88d9622ddDCd5da10E0",
+      "nonce": 46,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:20:56.954Z",
+      "blockNumber": 12337878,
+      "gasUsed": "454937"
+    },
+    "round-6-submit-5": {
+      "hash": "0x6cbe0a05f0ffbd50e27e57b7e4951bbeb39e279c0b77c09c5acc59d0adeacba7",
+      "from": "0xACDD6f4D9Bc382a9b46685180699bC2b870A4F1E",
+      "nonce": 46,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:20:56.955Z",
+      "blockNumber": 12337878,
+      "gasUsed": "555095"
+    },
+    "round-6-lock": {
+      "hash": "0x9db4c4fc90786a05ccef29d680115691f190939755edf312386f23df42ae00c8",
+      "from": "0xA74Cc57C711A862A53b19925FbBe5316cEABE66E",
+      "nonce": 65,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:21:05.859Z",
+      "blockNumber": 12337879,
+      "gasUsed": "2933235"
+    },
+    "round-6-resolveMove-0": {
+      "hash": "0xc8a03b22ca13fcb9f8d51f1c2617102fa3a5341f703d3b7d6d83fe57eb2ad203",
+      "from": "0xA74Cc57C711A862A53b19925FbBe5316cEABE66E",
+      "nonce": 66,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:21:19.524Z",
+      "blockNumber": 12337880,
+      "gasUsed": "1004377"
+    },
+    "round-6-resolveMove-1": {
+      "hash": "0x46c7de5665f43b75a9a541f8ac179de123512c5ae9729f78962019efcdf88904",
+      "from": "0x5699aCD564459b72d5773E257F6d9498E1b158c9",
+      "nonce": 47,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:21:19.525Z",
+      "blockNumber": 12337880,
+      "gasUsed": "808645"
+    },
+    "round-6-resolveMove-2": {
+      "hash": "0x766b342c7c33459d06143e635196ad9ecc01695d1d18ec1488ad40cd0ffbae03",
+      "from": "0x3bEDB46e747717F28668946AaA4DaAC5e6B244D8",
+      "nonce": 48,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:21:19.526Z",
+      "blockNumber": 12337880,
+      "gasUsed": "808645"
+    },
+    "round-6-resolveMove-3": {
+      "hash": "0x32395408c2cb8f9cac70aaff54db349d581c8f9c59b5bb006f5295f7c512b8a6",
+      "from": "0xd2fDC02166C1961b375d538EeB94a46CBA197d1E",
+      "nonce": 47,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:21:19.527Z",
+      "blockNumber": 12337880,
+      "gasUsed": "810303"
+    },
+    "round-6-resolveMove-4": {
+      "hash": "0x3de2a2e5796e95f56358cac8922d887b5e61a3a5f160b6aa7f480555bb9a86a2",
+      "from": "0x1858DCFa0AEf758ed797d88d9622ddDCd5da10E0",
+      "nonce": 47,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:21:19.528Z",
+      "blockNumber": 12337880,
+      "gasUsed": "808645"
+    },
+    "round-6-resolveMove-5": {
+      "hash": "0x767be070d8ff74ccfaae3800b73bbef9928b074c963fdc9087d45fcc0018afb7",
+      "from": "0xACDD6f4D9Bc382a9b46685180699bC2b870A4F1E",
+      "nonce": 47,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:21:19.528Z",
+      "blockNumber": 12337880,
+      "gasUsed": "808645"
+    },
+    "round-6-resolveDamage-0": {
+      "hash": "0x94dfbadbb3c3bfb897cc49e5e33bb8335425d20b1393bd6f7260bede0d052daa",
+      "from": "0xA74Cc57C711A862A53b19925FbBe5316cEABE66E",
+      "nonce": 67,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:21:29.014Z",
+      "blockNumber": 12337881,
+      "gasUsed": "2477878"
+    },
+    "round-6-resolveDamage-1": {
+      "hash": "0x397a8ceda3ee21227a995941c2e676ad1aed156999ec298f882e763d0b52a9a0",
+      "from": "0x5699aCD564459b72d5773E257F6d9498E1b158c9",
+      "nonce": 48,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:21:29.015Z",
+      "blockNumber": 12337881,
+      "gasUsed": "2282146"
+    },
+    "round-6-resolveDamage-2": {
+      "hash": "0x5cfe9b9d59b07162e15825c6b65847fc70d3e2f096dea623e25fb02afa15004f",
+      "from": "0x3bEDB46e747717F28668946AaA4DaAC5e6B244D8",
+      "nonce": 49,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:21:29.016Z",
+      "blockNumber": 12337881,
+      "gasUsed": "2282146"
+    },
+    "round-6-resolveDamage-3": {
+      "hash": "0x854f7bebeadb7b62fb2cfbb4803fde8afd3374c40c2b389ce4028f29f3046197",
+      "from": "0xd2fDC02166C1961b375d538EeB94a46CBA197d1E",
+      "nonce": 48,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:21:29.017Z",
+      "blockNumber": 12337881,
+      "gasUsed": "2282146"
+    },
+    "round-6-resolveDamage-4": {
+      "hash": "0x2855fe3a388724ec34b5461d55313abf002b2aace8989e1aae8eefb87bc53d38",
+      "from": "0x1858DCFa0AEf758ed797d88d9622ddDCd5da10E0",
+      "nonce": 48,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:21:29.018Z",
+      "blockNumber": 12337881,
+      "gasUsed": "5238321"
+    },
+    "round-6-resolveDamage-5": {
+      "hash": "0x88be8022831a534f451f514911765f088179f92b3d3ae2a9f4715b4b70721427",
+      "from": "0xACDD6f4D9Bc382a9b46685180699bC2b870A4F1E",
+      "nonce": 48,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:21:29.018Z",
+      "blockNumber": 12337881,
+      "gasUsed": "2282146"
+    },
+    "round-6-finalize": {
+      "hash": "0x173e58a6a4c2b6f58406ee8dd0e039ac595893f834a4a0ef3e067da428aac634",
+      "from": "0xA74Cc57C711A862A53b19925FbBe5316cEABE66E",
+      "nonce": 68,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:21:50.495Z",
+      "blockNumber": 12337883,
+      "gasUsed": "416624"
+    },
+    "round-7-prepare-0": {
+      "hash": "0x375961879e05fc3376ef4a51ef05cf6452055f9dcd60b947ce3fed57ec8faf86",
+      "from": "0xA74Cc57C711A862A53b19925FbBe5316cEABE66E",
+      "nonce": 69,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:22:06.641Z",
+      "blockNumber": 12337884,
+      "gasUsed": "6303452"
+    },
+    "round-7-prepare-1": {
+      "hash": "0x1fec041e357e3ec13a3f00160739e1af4784eb6c353ad1fb652dadd2e499f596",
+      "from": "0x5699aCD564459b72d5773E257F6d9498E1b158c9",
+      "nonce": 49,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:22:06.642Z",
+      "blockNumber": 12337884,
+      "gasUsed": "6205640"
+    },
+    "round-7-prepare-2": {
+      "hash": "0x2a10aea997de3d180dddcbb3b1936120cb3aef66a30563a2755818f764c9810d",
+      "from": "0x3bEDB46e747717F28668946AaA4DaAC5e6B244D8",
+      "nonce": 50,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:22:06.644Z",
+      "blockNumber": 12337884,
+      "gasUsed": "6205640"
+    },
+    "round-7-prepare-3": {
+      "hash": "0xb3451da29a4c83339a8c3666194eaac5f02d81f662985218f6e5ce288a4581ce",
+      "from": "0xd2fDC02166C1961b375d538EeB94a46CBA197d1E",
+      "nonce": 49,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:22:06.645Z",
+      "blockNumber": 12337884,
+      "gasUsed": "6205640"
+    },
+    "round-7-prepare-4": {
+      "hash": "0xcd13af57e7d404f7d86531d8e4891c32ff7c5fbbb7537f29cbacbfe25f70df9b",
+      "from": "0x1858DCFa0AEf758ed797d88d9622ddDCd5da10E0",
+      "nonce": 49,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:22:06.646Z",
+      "blockNumber": 12337884,
+      "gasUsed": "6331650"
+    },
+    "round-7-prepare-5": {
+      "hash": "0x5befba3b6261c39d9fd24e218eedd3f310930d2fc12605059efb3029838b8ef9",
+      "from": "0xACDD6f4D9Bc382a9b46685180699bC2b870A4F1E",
+      "nonce": 49,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:22:06.646Z",
+      "blockNumber": 12337884,
+      "gasUsed": "6205640"
+    },
+    "round-7-submit-0": {
+      "hash": "0x663251ccb6402ddaa5e6d83d2381807e30e13ae89acc8dc3b0584228cb662942",
+      "from": "0xA74Cc57C711A862A53b19925FbBe5316cEABE66E",
+      "nonce": 70,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:22:38.009Z",
+      "blockNumber": 12337887,
+      "gasUsed": "445897"
+    },
+    "round-7-submit-1": {
+      "hash": "0xce93095a8f4866a5b9c75c38da238b5cdbb54a7ab0226ab3e2cfbdb0b1566f84",
+      "from": "0x5699aCD564459b72d5773E257F6d9498E1b158c9",
+      "nonce": 50,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:22:38.011Z",
+      "blockNumber": 12337887,
+      "gasUsed": "448235"
+    },
+    "round-7-submit-2": {
+      "hash": "0x99a923432b65276b38f1c8af462a252756116cc821d7e104c92c4362d6755e17",
+      "from": "0x3bEDB46e747717F28668946AaA4DaAC5e6B244D8",
+      "nonce": 51,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:22:38.012Z",
+      "blockNumber": 12337887,
+      "gasUsed": "450473"
+    },
+    "round-7-submit-3": {
+      "hash": "0xad85210cedb7b6dd2c90e0f7b51d1e984a6e5b3d2aa8b3d2babbf5034ec5cdc9",
+      "from": "0xd2fDC02166C1961b375d538EeB94a46CBA197d1E",
+      "nonce": 50,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:22:38.013Z",
+      "blockNumber": 12337887,
+      "gasUsed": "452687"
+    },
+    "round-7-submit-4": {
+      "hash": "0x90132c8b6db66e847efa068d53624c319a7c0e620587e8926fdce9548e6451fe",
+      "from": "0x1858DCFa0AEf758ed797d88d9622ddDCd5da10E0",
+      "nonce": 50,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:22:38.013Z",
+      "blockNumber": 12337887,
+      "gasUsed": "552861"
+    },
+    "round-7-submit-5": {
+      "hash": "0x350e1a143efbde63163e0f87c06523c6d54ffc08809031718f660afa9a62d613",
+      "from": "0xACDD6f4D9Bc382a9b46685180699bC2b870A4F1E",
+      "nonce": 50,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:22:38.014Z",
+      "blockNumber": 12337887,
+      "gasUsed": "457175"
+    },
+    "round-7-lock": {
+      "hash": "0xd6b53411025fbf6fe4bed2c183685bb9f0ff2517a044f1ede09dd834979d4079",
+      "from": "0xA74Cc57C711A862A53b19925FbBe5316cEABE66E",
+      "nonce": 71,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:22:53.362Z",
+      "blockNumber": 12337888,
+      "gasUsed": "2933235"
+    },
+    "round-7-resolveMove-0": {
+      "hash": "0xd0a9c70c3befd6a1e7e4fc07db610315496d57b3123e05bcf8dc54f50df30c5f",
+      "from": "0xA74Cc57C711A862A53b19925FbBe5316cEABE66E",
+      "nonce": 72,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:23:04.804Z",
+      "blockNumber": 12337889,
+      "gasUsed": "1004373"
+    },
+    "round-7-resolveMove-1": {
+      "hash": "0x96c95cad31b105662e99fb60f774b01930b5e12ceb06b16541b248fcaa4a1527",
+      "from": "0x5699aCD564459b72d5773E257F6d9498E1b158c9",
+      "nonce": 51,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:23:04.804Z",
+      "blockNumber": 12337889,
+      "gasUsed": "808645"
+    },
+    "round-7-resolveMove-2": {
+      "hash": "0xbfa56a89f952f5eb9be1c2d844dd868f0b446c759fce3cf9fbe48fcad9d30ff1",
+      "from": "0x3bEDB46e747717F28668946AaA4DaAC5e6B244D8",
+      "nonce": 52,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:23:04.805Z",
+      "blockNumber": 12337889,
+      "gasUsed": "808645"
+    },
+    "round-7-resolveMove-3": {
+      "hash": "0xcdc3a5b64f54ccb825fad536cd5f3c753d7d2a22f0b0134db57af07b695d663c",
+      "from": "0xd2fDC02166C1961b375d538EeB94a46CBA197d1E",
+      "nonce": 51,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:23:04.806Z",
+      "blockNumber": 12337889,
+      "gasUsed": "808645"
+    },
+    "round-7-resolveMove-4": {
+      "hash": "0x18274d047bc6bef93de6812979bf86d7c5dfac6aa06a9e03fc7acff432db1ab6",
+      "from": "0x1858DCFa0AEf758ed797d88d9622ddDCd5da10E0",
+      "nonce": 51,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:23:04.807Z",
+      "blockNumber": 12337889,
+      "gasUsed": "810303"
+    },
+    "round-7-resolveMove-5": {
+      "hash": "0xbc0e2ebc800ac8dd30c4f481d9fb14d3e66c43dc39584bfb083585934017d6ef",
+      "from": "0xACDD6f4D9Bc382a9b46685180699bC2b870A4F1E",
+      "nonce": 51,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:23:04.808Z",
+      "blockNumber": 12337889,
+      "gasUsed": "808645"
+    },
+    "round-7-resolveDamage-0": {
+      "hash": "0x9e4986a2aa6be10e1da2b707165773e9caf184bc1774764225828ea15228548f",
+      "from": "0xA74Cc57C711A862A53b19925FbBe5316cEABE66E",
+      "nonce": 73,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:23:16.315Z",
+      "blockNumber": 12337890,
+      "gasUsed": "2477878"
+    },
+    "round-7-resolveDamage-1": {
+      "hash": "0x1f3cf0a857ae7fa4edb4cbd7962d93412fcab8377c1a067c81800e95269de435",
+      "from": "0x5699aCD564459b72d5773E257F6d9498E1b158c9",
+      "nonce": 52,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:23:16.316Z",
+      "blockNumber": 12337890,
+      "gasUsed": "2282146"
+    },
+    "round-7-resolveDamage-2": {
+      "hash": "0xe345941949954235075e739e271f4dd1bef0741d1f4343d9ca406c0b8cc0df58",
+      "from": "0x3bEDB46e747717F28668946AaA4DaAC5e6B244D8",
+      "nonce": 53,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:23:16.318Z",
+      "blockNumber": 12337890,
+      "gasUsed": "2282146"
+    },
+    "round-7-resolveDamage-3": {
+      "hash": "0xa4491db1d01b4bb455b61dfae15048d91834b08cc74721e9f32ced8d5f785e43",
+      "from": "0xd2fDC02166C1961b375d538EeB94a46CBA197d1E",
+      "nonce": 52,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:23:16.318Z",
+      "blockNumber": 12337890,
+      "gasUsed": "2282146"
+    },
+    "round-7-resolveDamage-4": {
+      "hash": "0x15215b226aae6296395788ee576ac4499336712adbc59cc29d41e8ec6de6e16d",
+      "from": "0x1858DCFa0AEf758ed797d88d9622ddDCd5da10E0",
+      "nonce": 52,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:23:16.319Z",
+      "blockNumber": 12337890,
+      "gasUsed": "5238321"
+    },
+    "round-7-resolveDamage-5": {
+      "hash": "0x8f5f9502b0a85a63233948a451333df326bd1017ef6cb7c975a1a7fa55134b95",
+      "from": "0xACDD6f4D9Bc382a9b46685180699bC2b870A4F1E",
+      "nonce": 52,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:23:16.320Z",
+      "blockNumber": 12337890,
+      "gasUsed": "2282146"
+    },
+    "round-7-finalize": {
+      "hash": "0xb7c26973bb012cf986894c759e3869b187d1246a881f81506cabda55beebb44d",
+      "from": "0xA74Cc57C711A862A53b19925FbBe5316cEABE66E",
+      "nonce": 74,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:23:40.149Z",
+      "blockNumber": 12337892,
+      "gasUsed": "416624"
+    },
+    "round-8-prepare-0": {
+      "hash": "0x19a27cd96ebc1440db5905e8fbb418828af38a7b52b8d70290dcc754cb1d10d4",
+      "from": "0xA74Cc57C711A862A53b19925FbBe5316cEABE66E",
+      "nonce": 75,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:23:54.936Z",
+      "blockNumber": 12337893,
+      "gasUsed": "6331538"
+    },
+    "round-8-prepare-1": {
+      "hash": "0x8133ac16add9e21efcc26e22cfc5045de470e90376abd7762216bfc7a405c0eb",
+      "from": "0x5699aCD564459b72d5773E257F6d9498E1b158c9",
+      "nonce": 53,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:23:54.937Z",
+      "blockNumber": 12337893,
+      "gasUsed": "6205640"
+    },
+    "round-8-prepare-2": {
+      "hash": "0x4dfb9324bcf72216124f5500cba8226b552fa4976e766e224bfa007a2f6687ae",
+      "from": "0x3bEDB46e747717F28668946AaA4DaAC5e6B244D8",
+      "nonce": 54,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:23:54.969Z",
+      "blockNumber": 12337893,
+      "gasUsed": "6205640"
+    },
+    "round-8-prepare-3": {
+      "hash": "0x9129601097f673d726ed19d5b25b3bb7d951350836d9e51ce59dcc4d4bf0352f",
+      "from": "0xd2fDC02166C1961b375d538EeB94a46CBA197d1E",
+      "nonce": 53,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:23:54.970Z",
+      "blockNumber": 12337893,
+      "gasUsed": "6205640"
+    },
+    "round-8-prepare-4": {
+      "hash": "0x62e9bd93598cb1f6f8852d8255a421d76dfed022e691499effca8cf26964987f",
+      "from": "0x1858DCFa0AEf758ed797d88d9622ddDCd5da10E0",
+      "nonce": 53,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:23:54.970Z",
+      "blockNumber": 12337893,
+      "gasUsed": "6205640"
+    },
+    "round-8-prepare-5": {
+      "hash": "0xf437d29d705b53bf135f32e3b7ea0775126e9d2cc073572a14a5057961688e8a",
+      "from": "0xACDD6f4D9Bc382a9b46685180699bC2b870A4F1E",
+      "nonce": 53,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:23:55.008Z",
+      "blockNumber": 12337893,
+      "gasUsed": "6303564"
+    },
+    "round-8-submit-0": {
+      "hash": "0x4b7732b6bdb989378950309e5e9af9ec5f4037f19fc82f86470aa1ead54d3f56",
+      "from": "0xA74Cc57C711A862A53b19925FbBe5316cEABE66E",
+      "nonce": 76,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:24:24.955Z",
+      "blockNumber": 12337896,
+      "gasUsed": "445885"
+    },
+    "round-8-submit-1": {
+      "hash": "0x36e9f98b6e169ea1daea61241995ad8f9d59d2f96db7deed293a23fbbde722ea",
+      "from": "0x5699aCD564459b72d5773E257F6d9498E1b158c9",
+      "nonce": 54,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:24:24.956Z",
+      "blockNumber": 12337896,
+      "gasUsed": "448235"
+    },
+    "round-8-submit-2": {
+      "hash": "0x451f55ec4ce204566c9ddbc87f6df5294bcf7454be1eb18eea709308790fe52e",
+      "from": "0x3bEDB46e747717F28668946AaA4DaAC5e6B244D8",
+      "nonce": 55,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:24:24.958Z",
+      "blockNumber": 12337896,
+      "gasUsed": "450449"
+    },
+    "round-8-submit-3": {
+      "hash": "0x43de37a61d207d4ec9af9fa2dc568c39c6e61bccdebac4d3538ba1a9fe376fd6",
+      "from": "0xd2fDC02166C1961b375d538EeB94a46CBA197d1E",
+      "nonce": 54,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:24:24.959Z",
+      "blockNumber": 12337896,
+      "gasUsed": "452699"
+    },
+    "round-8-submit-4": {
+      "hash": "0x9de7bde11588175b9443c30a3533d18ab02fe1b6e313cfca5980d8f0fb8b7717",
+      "from": "0x1858DCFa0AEf758ed797d88d9622ddDCd5da10E0",
+      "nonce": 54,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:24:24.960Z",
+      "blockNumber": 12337896,
+      "gasUsed": "454949"
+    },
+    "round-8-submit-5": {
+      "hash": "0x182971275f205adc6f997eff81e3235e6542e180ca39fbe20fb53b616b86497e",
+      "from": "0xACDD6f4D9Bc382a9b46685180699bC2b870A4F1E",
+      "nonce": 54,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:24:24.961Z",
+      "blockNumber": 12337896,
+      "gasUsed": "555095"
+    },
+    "round-8-lock": {
+      "hash": "0x68ac3ac83d496cc61cbf2080a645f583b0447b10a7d17a60d2dc0ecfd4dc0cee",
+      "from": "0xA74Cc57C711A862A53b19925FbBe5316cEABE66E",
+      "nonce": 77,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:24:40.370Z",
+      "blockNumber": 12337897,
+      "gasUsed": "2933235"
+    },
+    "round-8-resolveMove-0": {
+      "hash": "0x19b57201a133f82cc8a068eec33b4d6eeb40ac3bc0d1b8084dd6375ba6f866e1",
+      "from": "0xA74Cc57C711A862A53b19925FbBe5316cEABE66E",
+      "nonce": 78,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:24:51.927Z",
+      "blockNumber": 12337898,
+      "gasUsed": "808533"
+    },
+    "round-8-resolveMove-1": {
+      "hash": "0xbe8e7b183d6d985201c6c48d7a9026e7fc57b9838eb518f1d0c4bd88f28dbbc7",
+      "from": "0x5699aCD564459b72d5773E257F6d9498E1b158c9",
+      "nonce": 55,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:24:51.928Z",
+      "blockNumber": 12337898,
+      "gasUsed": "808645"
+    },
+    "round-8-resolveMove-2": {
+      "hash": "0xd2b8c6d93e2190fd82113c977be916e20d1e80a539101746c4e617a8cc624215",
+      "from": "0x3bEDB46e747717F28668946AaA4DaAC5e6B244D8",
+      "nonce": 56,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:24:51.929Z",
+      "blockNumber": 12337898,
+      "gasUsed": "808645"
+    },
+    "round-8-resolveMove-3": {
+      "hash": "0xaf789231c993fc300fd58cc4366784fafb3f4573c7e6e56883f76732ff6bf90d",
+      "from": "0xd2fDC02166C1961b375d538EeB94a46CBA197d1E",
+      "nonce": 55,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:24:51.930Z",
+      "blockNumber": 12337898,
+      "gasUsed": "1004489"
+    },
+    "round-8-resolveMove-4": {
+      "hash": "0xc5c32024eccc0597ec76b20b5f96f9bc4db345d6b25cbb16a73847716e3676d8",
+      "from": "0x1858DCFa0AEf758ed797d88d9622ddDCd5da10E0",
+      "nonce": 55,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:24:51.930Z",
+      "blockNumber": 12337898,
+      "gasUsed": "810303"
+    },
+    "round-8-resolveMove-5": {
+      "hash": "0x89e38ac6ce4bbc8296cfcaa0c24daa0d5bb1f96df24aab0f5dbc56151b4c195b",
+      "from": "0xACDD6f4D9Bc382a9b46685180699bC2b870A4F1E",
+      "nonce": 55,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:24:51.931Z",
+      "blockNumber": 12337898,
+      "gasUsed": "808645"
+    },
+    "round-8-resolveDamage-0": {
+      "hash": "0x0cbda20e3be90632590d03b0dd6391f851dd21b3e0abc0c9e1ab986baceecc2c",
+      "from": "0xA74Cc57C711A862A53b19925FbBe5316cEABE66E",
+      "nonce": 79,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:25:04.918Z",
+      "blockNumber": 12337899,
+      "gasUsed": "5297805"
+    },
+    "round-8-resolveDamage-1": {
+      "hash": "0xb104f46ccd001bdacc801281a91c823f76020b2f0e02e196b05392b9f0ec1717",
+      "from": "0x5699aCD564459b72d5773E257F6d9498E1b158c9",
+      "nonce": 56,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:25:04.919Z",
+      "blockNumber": 12337899,
+      "gasUsed": "2341741"
+    },
+    "round-8-resolveDamage-2": {
+      "hash": "0xe8bd6fd8e73fc5847c6a7a0097bb0a78a35e0db9af8af4a86dfc7ac27cabf354",
+      "from": "0x3bEDB46e747717F28668946AaA4DaAC5e6B244D8",
+      "nonce": 57,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:25:04.921Z",
+      "blockNumber": 12337899,
+      "gasUsed": "2341741"
+    },
+    "round-8-resolveDamage-3": {
+      "hash": "0xfeeae46d0325ad4e8e3d77b5516dfef4a99356d50dbb950cf57cd510cf2614fb",
+      "from": "0xd2fDC02166C1961b375d538EeB94a46CBA197d1E",
+      "nonce": 56,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:25:04.922Z",
+      "blockNumber": 12337899,
+      "gasUsed": "2537585"
+    },
+    "round-8-resolveDamage-4": {
+      "hash": "0x82b404bbd9c9ce3e140a474909b52264ea5ecff1fa940cd22bf5f3404d137bec",
+      "from": "0x1858DCFa0AEf758ed797d88d9622ddDCd5da10E0",
+      "nonce": 56,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:25:04.923Z",
+      "blockNumber": 12337899,
+      "gasUsed": "2341741"
+    },
+    "round-8-resolveDamage-5": {
+      "hash": "0xdb5c2a55c97a5a550b643ae26dc12b8b27070b841424c27addf4c39528c87fd1",
+      "from": "0xACDD6f4D9Bc382a9b46685180699bC2b870A4F1E",
+      "nonce": 56,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:25:04.923Z",
+      "blockNumber": 12337899,
+      "gasUsed": "2341741"
+    },
+    "round-8-finalize": {
+      "hash": "0x770ada1589803bb30b1a374e2b7693e12be48f76952f7a8daaf318bbd6c90177",
+      "from": "0xA74Cc57C711A862A53b19925FbBe5316cEABE66E",
+      "nonce": 80,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:25:28.691Z",
+      "blockNumber": 12337901,
+      "gasUsed": "512543"
+    },
+    "claim-winner-prize": {
+      "hash": "0xf32419e7efbeca63962954a3651070da07347642b923f3961814f544d7bdd355",
+      "from": "0xACDD6f4D9Bc382a9b46685180699bC2b870A4F1E",
+      "nonce": 57,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:25:47.562Z",
+      "blockNumber": 12337902,
+      "gasUsed": "1163993"
+    },
+    "reveal-0-0": {
+      "hash": "0x1757ea1247f1b1f3394c3fbb39911ef25baf84fb9f6d6f16af59aecf6b12f5f3",
+      "from": "0xA74Cc57C711A862A53b19925FbBe5316cEABE66E",
+      "nonce": 81,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:27:50.193Z",
+      "blockNumber": 12337913,
+      "gasUsed": "1500442"
+    },
+    "reveal-0-12": {
+      "hash": "0x5e51565c656fe0b71ec6fad5af7750bfdc6695a5027cc3e3a0e580250df275d3",
+      "from": "0x5699aCD564459b72d5773E257F6d9498E1b158c9",
+      "nonce": 57,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:27:50.194Z",
+      "blockNumber": 12337913,
+      "gasUsed": "775286"
+    },
+    "reveal-1-0": {
+      "hash": "0x000d48d18f1718e7f02cdd588a799f914c7035b743b72af51a841726eb56b59e",
+      "from": "0xA74Cc57C711A862A53b19925FbBe5316cEABE66E",
+      "nonce": 82,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:28:06.271Z",
+      "blockNumber": 12337914,
+      "gasUsed": "205921"
+    },
+    "reveal-1-12": {
+      "hash": "0xa087f29adc7ef73bf02bd10ad6763021e7b00371afb8f8f4cea5a7c2748157c5",
+      "from": "0x5699aCD564459b72d5773E257F6d9498E1b158c9",
+      "nonce": 58,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:28:06.273Z",
+      "blockNumber": 12337914,
+      "gasUsed": "851929"
+    },
+    "reveal-1-24": {
+      "hash": "0xa4ba016976936b354028dbaf6984d1c822f5ee35c25b90a4c7c72c0b841b906e",
+      "from": "0x3bEDB46e747717F28668946AaA4DaAC5e6B244D8",
+      "nonce": 58,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:28:06.274Z",
+      "blockNumber": 12337914,
+      "gasUsed": "1502785"
+    },
+    "reveal-1-36": {
+      "hash": "0x67c4ec1dcb650d9750f4a37db92f9a1dee6683bd335bec37f5b73a61cbe39a2f",
+      "from": "0xd2fDC02166C1961b375d538EeB94a46CBA197d1E",
+      "nonce": 57,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:28:06.275Z",
+      "blockNumber": 12337914,
+      "gasUsed": "789126"
+    },
+    "reveal-2-0": {
+      "hash": "0x04e230f67e362503bd7d9946b644f2fe38a052aeb9c8c785658025657613b3b7",
+      "from": "0xA74Cc57C711A862A53b19925FbBe5316cEABE66E",
+      "nonce": 83,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:28:17.466Z",
+      "blockNumber": 12337915,
+      "gasUsed": "205921"
+    },
+    "reveal-2-12": {
+      "hash": "0xb41acf0de05feb92acfdd5d26cff9301883139d06fe267df7e43dc3794668854",
+      "from": "0x5699aCD564459b72d5773E257F6d9498E1b158c9",
+      "nonce": 59,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:28:17.467Z",
+      "blockNumber": 12337915,
+      "gasUsed": "851929"
+    },
+    "reveal-2-24": {
+      "hash": "0x6a0b1661dfd2a725e97b8c901f60f97c189fb8f073ceef6b1df191943a88451e",
+      "from": "0x3bEDB46e747717F28668946AaA4DaAC5e6B244D8",
+      "nonce": 59,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:28:17.469Z",
+      "blockNumber": 12337915,
+      "gasUsed": "1502785"
+    },
+    "reveal-2-36": {
+      "hash": "0xc4a4fdddf50493e59879f1b54f5737c2469524571186a2a9d71988e7584364aa",
+      "from": "0xd2fDC02166C1961b375d538EeB94a46CBA197d1E",
+      "nonce": 58,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:28:17.471Z",
+      "blockNumber": 12337915,
+      "gasUsed": "789126"
+    },
+    "reveal-3-0": {
+      "hash": "0x2a60522b4d02ae63a2c6feaf519f1349e2f240ac35857e8ffb1c3abe973d9319",
+      "from": "0xA74Cc57C711A862A53b19925FbBe5316cEABE66E",
+      "nonce": 84,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:28:28.541Z",
+      "blockNumber": 12337916,
+      "gasUsed": "205921"
+    },
+    "reveal-3-12": {
+      "hash": "0x10bd3a5ab6ea14d27539ec18b3e8acfc6fec4ce59af1d29ecfaa36872eea47ce",
+      "from": "0x5699aCD564459b72d5773E257F6d9498E1b158c9",
+      "nonce": 60,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:28:28.542Z",
+      "blockNumber": 12337916,
+      "gasUsed": "851929"
+    },
+    "reveal-3-24": {
+      "hash": "0x0599dcc0e2be68f687f3e48f2c7feb0962d989b232e546d841622899a84b9594",
+      "from": "0x3bEDB46e747717F28668946AaA4DaAC5e6B244D8",
+      "nonce": 60,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:28:28.543Z",
+      "blockNumber": 12337916,
+      "gasUsed": "1502785"
+    },
+    "reveal-3-36": {
+      "hash": "0xe667e14b9114d0a6afb89f90547c96040289f3bfb769bdb26edfefe3af0fea1e",
+      "from": "0xd2fDC02166C1961b375d538EeB94a46CBA197d1E",
+      "nonce": 59,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:28:28.544Z",
+      "blockNumber": 12337916,
+      "gasUsed": "789126"
+    },
+    "reveal-4-0": {
+      "hash": "0xa81ea966c0aaa1ad6693ea5416979a958648cb14add2e691477d62a0ca2ed157",
+      "from": "0xA74Cc57C711A862A53b19925FbBe5316cEABE66E",
+      "nonce": 85,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:28:40.594Z",
+      "blockNumber": 12337918,
+      "gasUsed": "205921"
+    },
+    "reveal-4-12": {
+      "hash": "0xa27bdce726783d5e37549b2d90157e5112886063c3182b803b0c3e9b143052f7",
+      "from": "0x5699aCD564459b72d5773E257F6d9498E1b158c9",
+      "nonce": 61,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:28:40.596Z",
+      "blockNumber": 12337918,
+      "gasUsed": "851929"
+    },
+    "reveal-4-24": {
+      "hash": "0xfe301c19b7388795a36f62f3f871cbe1f32c83d7d02edb5b32f5baf61fb8ea63",
+      "from": "0x3bEDB46e747717F28668946AaA4DaAC5e6B244D8",
+      "nonce": 61,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:28:40.597Z",
+      "blockNumber": 12337918,
+      "gasUsed": "1502785"
+    },
+    "reveal-4-36": {
+      "hash": "0x0f73110255e614b8ac93945a451a47c76f1e9599e801fa413b5b3b5f911f31a6",
+      "from": "0xd2fDC02166C1961b375d538EeB94a46CBA197d1E",
+      "nonce": 60,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:28:40.598Z",
+      "blockNumber": 12337918,
+      "gasUsed": "789126"
+    },
+    "reveal-5-0": {
+      "hash": "0x39a0c19a71452d366db01866eda09b3127677671b569f197d183ba9289bc74b0",
+      "from": "0xA74Cc57C711A862A53b19925FbBe5316cEABE66E",
+      "nonce": 86,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:29:06.361Z",
+      "blockNumber": 12337919,
+      "gasUsed": "205921"
+    },
+    "reveal-5-12": {
+      "hash": "0xec4c087d4aaf6b73cea5c9f36fcec21e4df16791c7a5eaa59db28cdde1d55c0b",
+      "from": "0x5699aCD564459b72d5773E257F6d9498E1b158c9",
+      "nonce": 62,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:29:06.363Z",
+      "blockNumber": 12337919,
+      "gasUsed": "851929"
+    },
+    "reveal-5-24": {
+      "hash": "0xa13b19f24aa074a821d160610af88fe8a4f22e951d26f2ba7056677dbc18af0b",
+      "from": "0x3bEDB46e747717F28668946AaA4DaAC5e6B244D8",
+      "nonce": 62,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:29:06.364Z",
+      "blockNumber": 12337919,
+      "gasUsed": "1502785"
+    },
+    "reveal-5-36": {
+      "hash": "0x1a51465a575b55ef9da497df45121e5b28dedeca1ac9436fcff3360aef32ea1f",
+      "from": "0xd2fDC02166C1961b375d538EeB94a46CBA197d1E",
+      "nonce": 61,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:29:06.365Z",
+      "blockNumber": 12337919,
+      "gasUsed": "789126"
+    },
+    "reveal-6-0": {
+      "hash": "0x66a0c4cf8463ea26c2af04d18203ceecf71200f1d4c93e23259c436a51e4399e",
+      "from": "0xA74Cc57C711A862A53b19925FbBe5316cEABE66E",
+      "nonce": 87,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:29:18.852Z",
+      "blockNumber": 12337920,
+      "gasUsed": "205921"
+    },
+    "reveal-6-12": {
+      "hash": "0x3eabeb89430dd1346b3c060f599f7ef0a7249b577780aec467da0f1597b73957",
+      "from": "0x5699aCD564459b72d5773E257F6d9498E1b158c9",
+      "nonce": 63,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:29:18.853Z",
+      "blockNumber": 12337920,
+      "gasUsed": "851929"
+    },
+    "reveal-6-24": {
+      "hash": "0x0000f8c733cc6c59bbc1260dfdeb18164548bf4dc3864ce7b4a0231c91c01c61",
+      "from": "0x3bEDB46e747717F28668946AaA4DaAC5e6B244D8",
+      "nonce": 63,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:29:18.855Z",
+      "blockNumber": 12337920,
+      "gasUsed": "1502785"
+    },
+    "reveal-6-36": {
+      "hash": "0x1e8ab2971da9c3c04849cccfe1c1e6d6ad08e1f2f7f6ac5caaa77e858e76e3e0",
+      "from": "0xd2fDC02166C1961b375d538EeB94a46CBA197d1E",
+      "nonce": 62,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:29:18.856Z",
+      "blockNumber": 12337920,
+      "gasUsed": "789126"
+    },
+    "reveal-7-0": {
+      "hash": "0xb3ead69ee34d1d6017b3ea17b52703fdb63240f124740119ca8404a1cf1febca",
+      "from": "0xA74Cc57C711A862A53b19925FbBe5316cEABE66E",
+      "nonce": 88,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:29:30.832Z",
+      "blockNumber": 12337921,
+      "gasUsed": "205921"
+    },
+    "reveal-7-12": {
+      "hash": "0x86af28501b98a3a161d4a006f3ad7625a1c44010b2368cc94fc73caaac37c1a8",
+      "from": "0x5699aCD564459b72d5773E257F6d9498E1b158c9",
+      "nonce": 64,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:29:30.833Z",
+      "blockNumber": 12337921,
+      "gasUsed": "851929"
+    },
+    "reveal-7-24": {
+      "hash": "0xd5308bf70a5a8518f974ca43ce07d8a333deee9e3c1528a807dccf871e5ffa0c",
+      "from": "0x3bEDB46e747717F28668946AaA4DaAC5e6B244D8",
+      "nonce": 64,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:29:30.834Z",
+      "blockNumber": 12337921,
+      "gasUsed": "1502785"
+    },
+    "reveal-7-36": {
+      "hash": "0xf2ce97b54bec994ed97136b9b25a0a5ddd85232b139c7b8ac5a3907b640a3373",
+      "from": "0xd2fDC02166C1961b375d538EeB94a46CBA197d1E",
+      "nonce": 63,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:29:30.835Z",
+      "blockNumber": 12337921,
+      "gasUsed": "789126"
+    },
+    "reveal-8-0": {
+      "hash": "0x9149e2bed8ce60c29597de18522ad4573a687b2143d1d36d7e17c9f491d7b93d",
+      "from": "0xA74Cc57C711A862A53b19925FbBe5316cEABE66E",
+      "nonce": 89,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:29:44.438Z",
+      "blockNumber": 12337922,
+      "gasUsed": "205921"
+    },
+    "reveal-8-12": {
+      "hash": "0xfe2caf5c2f6c196afcec83f4e7d760cad8cc41e773949b353be92248cd9b29d7",
+      "from": "0x5699aCD564459b72d5773E257F6d9498E1b158c9",
+      "nonce": 65,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:29:44.439Z",
+      "blockNumber": 12337922,
+      "gasUsed": "851929"
+    },
+    "reveal-8-24": {
+      "hash": "0x3b0a9ab3cf20b0c0d58dac11a426811d9140d7c0fc1573bae24fc8c2eec36494",
+      "from": "0x3bEDB46e747717F28668946AaA4DaAC5e6B244D8",
+      "nonce": 65,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:29:44.442Z",
+      "blockNumber": 12337922,
+      "gasUsed": "1502785"
+    },
+    "reveal-8-36": {
+      "hash": "0xe43d28ea932ee3a4a0014e251a02acfbfa637d01bff38ce4d50fe860ed2bb7a3",
+      "from": "0xd2fDC02166C1961b375d538EeB94a46CBA197d1E",
+      "nonce": 64,
+      "status": "confirmed",
+      "recordedAt": "2026-12-14T19:29:44.446Z",
+      "blockNumber": 12337922,
+      "gasUsed": "789126"
     }
   },
   "arenaId": "2",
   "inviteCode": "E6-2-02",
   "browserViewsRequired": true,
-  "liveMatch": "browser acceptance round completed; arena PreparingViews round 3",
+  "liveMatch": "terminal on Sepolia",
   "review": "owner reviewed the exact pair; activation approved after live checks and enabled after a real six-seat round",
-  "liveBlocker": null,
-  "toolingBlocker": null,
+  "toolingBlocker": "CALL_EXCEPTION",
   "fundedSeats": 6,
   "decryptionFailure": {
     "seat": 1,
@@ -811,11 +2529,17 @@
   ],
   "roundsVerified": [
     1,
-    2
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
   ],
   "nextState": {
-    "phase": 3,
-    "round": "3"
+    "phase": 7,
+    "round": "8"
   },
   "browserViewsCaptured": true,
   "browserViewEvidence": [
@@ -854,6 +2578,33 @@
     },
     {
       "toolingBlocker": "Error"
+    },
+    {
+      "resolved": "Read-only CALL_EXCEPTION from inconsistent latest RPC snapshots; pinned state/planning reads and resumed only after checking no ambiguous transactions. Match, payout and replay now complete.",
+      "previousBlocker": {
+        "reason": "SDK/RPC error; provider payload suppressed",
+        "name": "Error",
+        "code": "CALL_EXCEPTION",
+        "at": "2026-12-14T19:13:54.331Z",
+        "note": "Inspect last journaled receipt and current phase; no automatic resend."
+      }
     }
-  ]
+  ],
+  "finishMatch": true,
+  "winnerDemoSeat": 5,
+  "skipRepeatedReplay": false,
+  "result": 6,
+  "payout": {
+    "winner": "0xACDD6f4D9Bc382a9b46685180699bC2b870A4F1E",
+    "seat": 5,
+    "before": "180000000",
+    "after": "240000000",
+    "delta": "60000000",
+    "verified": true
+  },
+  "replay": "proofs and 6\u00d76 rules verified",
+  "completion": {
+    "status": "finished; winner payout and 8-round replay verified",
+    "pendingTransactions": 0
+  }
 }

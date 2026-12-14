@@ -1,24 +1,26 @@
 [
   {
     "roomCode": "E6-2-02",
-    "seat": 5,
-    "account": "0xACDD6f4D9Bc382a9b46685180699bC2b870A4F1E",
-    "width": 390,
-    "round": "Round 2 · choose one encrypted action",
-    "canvasLabel": "Ephirum 6 by 6 tactical arena view — Ephirum 6×6",
-    "decryptionSignatures": 1,
-    "writeTransactions": 0,
-    "writesRejected": 0
-  },
-  {
-    "roomCode": "E6-2-02",
     "seat": 4,
     "account": "0x1858DCFa0AEf758ed797d88d9622ddDCd5da10E0",
     "width": 1280,
-    "round": "Round 2 · choose one encrypted action",
-    "canvasLabel": "Ephirum 6 by 6 tactical arena view — Ephirum 6×6",
+    "round": "Round 4 \u00b7 choose one encrypted action",
+    "canvasLabel": "Ephirum 6 by 6 tactical arena view \u2014 Ephirum 6\u00d76",
     "decryptionSignatures": 1,
     "writeTransactions": 0,
-    "writesRejected": 0
+    "writesRejected": 0,
+    "hostedUrl": "https://ephirum.vercel.app/#code=E6-2-02"
+  },
+  {
+    "roomCode": "E6-2-02",
+    "seat": 5,
+    "account": "0xACDD6f4D9Bc382a9b46685180699bC2b870A4F1E",
+    "width": 390,
+    "round": "Round 4 \u00b7 choose one encrypted action",
+    "canvasLabel": "Ephirum 6 by 6 tactical arena view \u2014 Ephirum 6\u00d76",
+    "decryptionSignatures": 1,
+    "writeTransactions": 0,
+    "writesRejected": 0,
+    "hostedUrl": "https://ephirum.vercel.app/#code=E6-2-02"
   }
 ]

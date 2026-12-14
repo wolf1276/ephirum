@@ -1,7 +1,7 @@
 import { chromium } from "playwright";
 import { JsonRpcProvider, Wallet } from "ethers";
 import { readFileSync, writeFileSync } from "node:fs";
-const base="https://ephirum-six-player.vercel.app";
+const base=process.env.EPHIRUM_HOSTED_URL??"https://ephirum.vercel.app";
 const arena="0x168339078Cb3A31196C732Db6252218836749f78";
 const roomCode=process.env.EPHIRUM_TEST_ROOM_CODE??"E6-1-01";
 const secrets=JSON.parse(readFileSync("/home/ahir/.local/share/ephirum/sepolia-six-player/signers.json","utf8"));
@@ -34,6 +34,7 @@ try {
     localStorage.setItem("ephirum.appearance.v1",JSON.stringify({base:baseSkin,hat:1,cape:0,tone:3}));
    },{baseSkin:seat});
    await page.goto(`${base}/#code=${roomCode}`);
+   if(new URL(page.url()).origin!==new URL(base).origin)throw Error("Hosted origin changed unexpectedly");
    await page.locator("#join-room").click();await page.locator("#room-next").click();
    statusTimer=setInterval(async()=>{try{console.log(JSON.stringify({seat,status:await page.locator("#room-status").textContent(),errorCode:await page.locator("#room-status").getAttribute("data-error-code"),signatures}));const retry=page.locator("#room-retry");if(await retry.isVisible()&&await retry.isEnabled())await retry.click();}catch{}},15000);
    if(replayMode) {
@@ -41,7 +42,7 @@ try {
     await page.locator("#room-replay-json").waitFor({state:"visible",timeout:240000});
     const replay=JSON.parse(await page.locator("#room-replay-json").inputValue());
     if(replay.report.roundsVerified!==5 || replay.report.proofBatchesVerified!==22)throw Error("Unexpected replay verification result");
-    evidence.push({roomCode,seat,account:wallet.address,report:replay.report,writeTransactions:0,writesRejected});
+    evidence.push({hostedUrl:page.url(),roomCode,seat,account:wallet.address,report:replay.report,writeTransactions:0,writesRejected});
     console.log(JSON.stringify(evidence.at(-1)));return;
    }
    await page.locator("#arena-view canvas").waitFor({state:"visible",timeout:480_000});
@@ -49,7 +50,7 @@ try {
    const label=await canvas.getAttribute("aria-label"), round=await page.locator("#room-round").textContent();
    if(!label.includes("6 by 6") || signatures<1)throw Error("Real authorized canvas not established");
    await page.screenshot({path:`/tmp/ephirum-six-live-view-${width}.png`});
-   evidence.push({roomCode,seat,account:wallet.address,width,round,canvasLabel:label,decryptionSignatures:signatures,writeTransactions:0,writesRejected});
+   evidence.push({hostedUrl:page.url(),roomCode,seat,account:wallet.address,width,round,canvasLabel:label,decryptionSignatures:signatures,writeTransactions:0,writesRejected});
    console.log(JSON.stringify(evidence.at(-1)));
   }finally{clearInterval(statusTimer);console.log(JSON.stringify({seat,lastStatus:await page.locator("#room-status").textContent().catch(()=>"page unavailable"),signatures}));await page.close();}
  }));

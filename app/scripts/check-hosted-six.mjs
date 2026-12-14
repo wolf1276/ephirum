@@ -1,6 +1,6 @@
 import { chromium } from "playwright";
 import assert from "node:assert/strict";
-const base=process.argv[2]??"https://ephirum-six-player.vercel.app";
+const base=process.argv[2]??"https://ephirum.vercel.app";
 const browser=await chromium.launch({args:["--use-gl=angle","--use-angle=swiftshader","--enable-unsafe-swiftshader"]});
 try{
  for(const width of [1280,390]){

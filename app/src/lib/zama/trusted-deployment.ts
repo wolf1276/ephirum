@@ -12,14 +12,15 @@ export interface ReviewedDeployment {
 }
 
 // Set only after actual deployment and independent source review. Never populate from invite/RPC JSON.
+// Owner reviewed this exact pair and approved activation after the real six-seat round passed.
 export const reviewedDeployment: Readonly<ReviewedDeployment> | null = Object.freeze({
   "chainId": 11155111,
-  "arenaAddress": "0x62Ca20Db01ddC82Cb810d2060E5d07d30814c0d9",
-  "arenaRuntimeCodeHash": "0xed7edd10e7376cc630121dd6a03bb0796c553d622b1fe0c44f7c61ecfd60696c",
-  "arenaSourceUrl": "https://repo.sourcify.dev/contracts/full_match/11155111/0x62Ca20Db01ddC82Cb810d2060E5d07d30814c0d9/",
-  "tokenAddress": "0xBf34AeADF055C84B823Fefd977f4Adb64a3fC64b",
+  "arenaAddress": "0x168339078Cb3A31196C732Db6252218836749f78",
+  "arenaRuntimeCodeHash": "0x0e9a6b18e873f1e373a4729c9bcff705a2087f46a50ba9238d1f305083ebeb01",
+  "arenaSourceUrl": "https://repo.sourcify.dev/contracts/full_match/11155111/0x168339078Cb3A31196C732Db6252218836749f78/",
+  "tokenAddress": "0x211F010f2bC0A747b6387778366eC2Aa95984428",
   "tokenRuntimeCodeHash": "0xb21d543643634a478ca9b53036a611ac6d0f2b02e1f457ba1e6832d8000ce1ac",
-  "tokenSourceUrl": "https://repo.sourcify.dev/contracts/full_match/11155111/0xBf34AeADF055C84B823Fefd977f4Adb64a3fC64b/"
+  "tokenSourceUrl": "https://repo.sourcify.dev/contracts/full_match/11155111/0x211F010f2bC0A747b6387778366eC2Aa95984428/"
 });
 
 /** This checks a build-reviewed trust anchor; hashes alone do not establish source verification. */

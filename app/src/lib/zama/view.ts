@@ -12,7 +12,7 @@ export function decodeAuthorizedView(seat: number, round: bigint, values: readon
   if (!Number.isInteger(seat) || seat < 0 || seat >= 6 || typeof round !== "bigint" || round < 1n) throw new Error("Invalid viewer identity");
   if (values.length !== 18 || values.some(value => !Number.isInteger(value) || value < 0 || value > 255)) throw new Error("Invalid view values");
   const [x, y, hp] = values;
-  if (x > 7 || y > 7 || hp > 3) throw new Error("Invalid own state");
+  if (x > 5 || y > 5 || hp > 3) throw new Error("Invalid own state");
   const opponents: OpponentView[] = [];
   for (let target = 0, slot = 0; target < 6; target++) {
     if (target === seat) continue;
@@ -24,9 +24,19 @@ export function decodeAuthorizedView(seat: number, round: bigint, values: readon
       // Hidden opponents carry no coordinates, including sentinel fields, into renderer state.
       opponents.push(Object.freeze({ seat: target, visible: false }));
     } else {
-      if (hp === 0 || enemyX > 7 || enemyY > 7 || Math.abs(enemyX - x) + Math.abs(enemyY - y) > 2) throw new Error("Impossible visible opponent");
+      if (hp === 0 || enemyX > 5 || enemyY > 5 || Math.abs(enemyX - x) + Math.abs(enemyY - y) > 2) throw new Error("Impossible visible opponent");
       opponents.push(Object.freeze({ seat: target, visible: true, x: enemyX, y: enemyY }));
     }
   }
   return Object.freeze({ seat, round, own: Object.freeze({ x, y, hp }), opponents: Object.freeze(opponents) });
+}
+
+/** The SDK returns bools for visibility and bigints for encrypted uint8 fields. */
+export function normalizeDecryptedView(values: readonly unknown[]): number[] {
+  if (values.length !== 18) throw Error("Invalid decrypted snapshot length");
+  return values.map((value, index) => {
+    if (index >= 3 && index % 3 === 0 && typeof value === "boolean") return Number(value);
+    if (typeof value !== "bigint" || value < 0n || value > 255n) throw Error("Invalid uint8 view plaintext");
+    return Number(value);
+  });
 }

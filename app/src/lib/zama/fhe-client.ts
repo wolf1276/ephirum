@@ -2,6 +2,7 @@ import { MemoryStorage, ZamaSDK } from "@zama-fhe/sdk";
 import { createConfig } from "@zama-fhe/sdk/ethers";
 import { sepolia } from "@zama-fhe/sdk/chains";
 import { web } from "@zama-fhe/sdk/web";
+import { normalizeDecryptedView } from "./view.ts";
 import type { WalletSession } from "./wallet-session";
 
 type Ethereum = Parameters<typeof createConfig>[0]["ethereum"];
@@ -51,11 +52,7 @@ export function createFheClient(ethereum: NonNullable<Ethereum>, arena: Address,
       return session.runPrivate(async () => {
         const values = await sdk.decryption.decryptValues(handles.map(encryptedValue => ({ encryptedValue, contractAddress: arena })));
         active();
-        return handles.map(handle => {
-          const value = values[handle];
-          if (typeof value !== "bigint" || value < 0n || value > 255n) throw new Error("Invalid uint8 view plaintext");
-          return Number(value);
-        });
+        return normalizeDecryptedView(handles.map(handle => values[handle]));
       });
     },
     async publicDecrypt(handles: readonly Address[]) {

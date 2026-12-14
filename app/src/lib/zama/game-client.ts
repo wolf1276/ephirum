@@ -1,11 +1,12 @@
-import { BrowserProvider, Contract } from "ethers";
+import { BrowserProvider, Contract, type TransactionReceipt } from "ethers";
 import arenaAbi from "./abi/EphirumArena.json";
 import tokenAbi from "./abi/EphirumTestToken.json";
 import { checkReviewedDeployment, reviewedDeployment } from "./trusted-deployment";
-import { createArenaActions } from "./arena-actions";
+import { createArenaActions, createdArenaId } from "./arena-actions";
 import { createFheClient } from "./fhe-client";
 import { TransactionTracker } from "./transactions";
 import { createReplayReader, readVerifiedReplay } from "../../../../zama/lib/replay-reader";
+import { readAuthorizedView } from "./view-reader";
 import { readPublicArena } from "./public-arena";
 import type { PublicConfig } from "./config";
 import type { WalletSession } from "./wallet-session";
@@ -48,6 +49,21 @@ export async function openGameClient(config: Readonly<PublicConfig>, ethereum: P
       fhe = createFheClient(ethereum,config.arenaAddress as `0x${string}`,session);
       const actions=createArenaActions(arena,token,session,tracker,handles=>fhe!.publicDecrypt(handles));
       return {actions,tracker,dispose,
+        async requireSixBoard() {
+          if (disposed || await arena.getFunction("BOARD_SIZE").staticCall() !== 6n) throw Error("A reviewed 6×6 deployment is required.");
+        },
+        readState: (id: bigint) => readPublicArena(arena, id),
+        readView: (id: bigint) => readAuthorizedView(arena, session, id, handles => fhe!.decryptView(handles)),
+        async nextStage(id: bigint, phase: number) {
+          const state = await arena.getFunction(phase === 3 ? "getViewPreparation" : "getResolutionState").staticCall(id);
+          const done = Array.from(state[1]) as boolean[];
+          if (done.length !== 6 || done.some(flag => typeof flag !== "boolean")) throw Error("Invalid stage state");
+          return done.findIndex(flag => !flag);
+        },
+        async operatorAuthorized() {
+          const identity = session.snapshot();
+          return token.getFunction("isOperator").staticCall(identity.account, config.arenaAddress) as Promise<boolean>;
+        },
         async submitChosenAction(id: bigint, round: bigint, action: number) {
           if (disposed) throw new Error("Game client disposed");
           if (!Number.isInteger(action) || action<0 || action>5 || round<1n || round>=(1n<<256n)) throw new Error("Invalid action or round");
@@ -66,6 +82,21 @@ export async function openGameClient(config: Readonly<PublicConfig>, ethereum: P
           });
           await actions.submitAction(id,round,input.encryptedValues[0],input.inputProof);
         },
+        async revealReplay(id: bigint) {
+          if (disposed) throw Error("Game client disposed");
+          const status = await arena.getFunction("getReplayStatus").staticCall(id);
+          if (![1n, 7n, 8n].includes(status.phase) || status.round > 10n) throw Error("Replay requires a terminal arena");
+          for (let round = 0n; round <= status.round; round++) {
+            const info = await arena.getFunction("getTranscriptInfo").staticCall(id, round);
+            if (!info.exists) continue;
+            const total = Number(info.handleCount);
+            if (total < 18 || total > 43) throw Error("Invalid replay transcript size");
+            for (let start = 0; start < total; start += 12) {
+              const count = Math.min(12, total - start), mask = ((1n << BigInt(count)) - 1n) << BigInt(start);
+              if ((info.revealedMask & mask) !== mask) await actions.requestReplayReveal(id, round, start, count);
+            }
+          }
+        },
         async readReplay(id: bigint) {
           if (disposed) throw new Error("Game client disposed");
           return session.runPrivate(async () => {
@@ -79,13 +110,17 @@ export async function openGameClient(config: Readonly<PublicConfig>, ethereum: P
         },
         async reconcile() {
           if (disposed) throw new Error("Game client disposed");
+          const pending = tracker.snapshot();
+          let confirmed: TransactionReceipt | null = null;
           await session.runPrivate(async () => tracker.reconcile(async hash => {
             if (disposed) throw new Error("Game client disposed");
             if (!hash) throw new Error("Unknown broadcast requires manual nonce investigation; do not retry");
             const receipt = await provider!.getTransactionReceipt(hash);
             if (disposed) throw new Error("Game client disposed");
+            confirmed = receipt;
             return receipt;
           }));
+          return pending?.label === "createArena" && confirmed ? createdArenaId(config.arenaAddress, arena.interface, (confirmed as TransactionReceipt).logs) : null;
         }};
     });
   } catch(error) {dispose();throw error;}

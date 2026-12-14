@@ -7,6 +7,19 @@ import type { TransactionTracker } from "./transactions";
 type Hex = `0x${string}`;
 interface PublicProof { clearValues: Record<string, unknown>; decryptionProof: Hex }
 
+/** Only one matching event from the configured arena can identify a created room. */
+export function createdArenaId(address: string, contractInterface: BaseContract["interface"], logs: Readonly<ContractTransactionReceipt["logs"]>): bigint | null {
+  const ids: bigint[] = [];
+  for (const log of logs) {
+    if (log.address.toLowerCase() !== address.toLowerCase()) continue;
+    try {
+      const event = contractInterface.parseLog(log);
+      if (event?.name === "ArenaCreated" && typeof event.args.arenaId === "bigint" && event.args.arenaId > 0n) ids.push(event.args.arenaId);
+    } catch { /* Unrelated or malformed logs cannot supply a room ID. */ }
+  }
+  return ids.length === 1 ? ids[0] : null;
+}
+
 /** Caller supplies deployment-bound contracts; every write rechecks the reviewed trust anchor. */
 export function createArenaActions(arena: BaseContract, token: BaseContract, session: WalletSession,
   tracker: TransactionTracker, publicDecrypt: (handles: readonly Hex[]) => Promise<PublicProof>,
@@ -38,7 +51,9 @@ export function createArenaActions(arena: BaseContract, token: BaseContract, ses
     assertIdentity();
     let receipt: ContractTransactionReceipt | null = null;
     await tracker.send(method, async () => {
-      const transaction = await contract.getFunction(method)(...args) as ContractTransactionResponse;
+      // A concurrent last damage stage also computes the encrypted six-player outcome.
+      const dispatchArgs = method === "resolveDamage" ? [...args, {gasLimit: 8_000_000n}] : args;
+      const transaction = await contract.getFunction(method)(...dispatchArgs) as ContractTransactionResponse;
       return {hash: transaction.hash, wait: async () => {
         receipt = await transaction.wait();
         return receipt;
@@ -60,15 +75,7 @@ export function createArenaActions(arena: BaseContract, token: BaseContract, ses
       const address = (await arena.getAddress()).toLowerCase();
       let created: bigint | null = null;
       await write(arena, "createArena", [], receipt => {
-        const ids: bigint[] = [];
-        for (const log of receipt.logs ?? []) {
-          if (log.address.toLowerCase() !== address) continue;
-          try {
-            const event = arena.interface.parseLog(log);
-            if (event?.name === "ArenaCreated" && typeof event.args.arenaId === "bigint" && event.args.arenaId > 0n) ids.push(event.args.arenaId);
-          } catch { /* Unrelated or malformed logs cannot supply an arena ID. */ }
-        }
-        if (ids.length === 1) created = ids[0];
+        created = createdArenaId(address, arena.interface, receipt.logs ?? []);
       });
       return created;
     },
@@ -92,6 +99,11 @@ export function createArenaActions(arena: BaseContract, token: BaseContract, ses
       if (typeof outcome !== "bigint" || outcome < 0n || outcome > 7n) throw new Error("Invalid outcome plaintext");
       hexCheck(proof.decryptionProof);
       await write(arena, "finalizeRound", [id, round, Number(outcome), proof.decryptionProof]);
+    },
+    requestReplayReveal(id: bigint, round: bigint, start: number, count: number) {
+      idCheck(id);
+      if (round < 0n || round > 10n || !Number.isInteger(start) || start < 0 || start > 42 || !Number.isInteger(count) || count < 1 || count > 12 || start + count > 43) throw Error("Invalid replay range");
+      return write(arena, "requestReplayReveal", [id, round, start, count]);
     },
     cancelExpiredLobby(id: bigint) { idCheck(id); return write(arena, "cancelExpiredLobby", [id]); },
     recoverInactive(id: bigint) { idCheck(id); return write(arena, "recoverInactiveArena", [id]); },

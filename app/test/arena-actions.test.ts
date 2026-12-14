@@ -74,7 +74,7 @@ test("round stages and encrypted actions bind exact arena, round and seat",async
   await f.actions.submitAction(1n,2n,handle,"0x1234");
   await f.actions.resolveRound(1n,2n);await f.actions.resolveMove(1n,2n,3);await f.actions.resolveDamage(1n,2n,3);
   assert.deepEqual(f.calls,[{method:"prepareView",args:[1n,3]},{method:"submitAction",args:[1n,2n,handle,"0x1234"]},
-    {method:"resolveRound",args:[1n,2n]},{method:"resolveMove",args:[1n,2n,3]},{method:"resolveDamage",args:[1n,2n,3]}]);
+    {method:"resolveRound",args:[1n,2n]},{method:"resolveMove",args:[1n,2n,3]},{method:"resolveDamage",args:[1n,2n,3,{gasLimit:8_000_000n}]}]);
   assert.throws(()=>f.actions.submitAction(1n,0n,handle,"0x1234"),/round/);
   assert.throws(()=>f.actions.submitAction(1n,1n,"0x00","0x1234"),/handle/);
   assert.throws(()=>f.actions.submitAction(1n,1n,handle,"0x"),/proof/);

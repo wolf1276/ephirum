@@ -1,5 +1,5 @@
 import * as THREE from "three";
-import { Character } from "./character";
+import { Character, SKINS } from "./character";
 import { makeTexture, px } from "./textures";
 import {
   DEFAULT_MAP_ID,
@@ -12,11 +12,8 @@ import {
 } from "./maps";
 import type { AuthorizedView } from "../lib/zama/view";
 
-const GRID_SIZE = 8;
-const TILE_COUNT = GRID_SIZE * GRID_SIZE;
 const MAX_SEATS = 6;
 const VISIBILITY_RANGE = 2;
-const BOARD_CENTER = (GRID_SIZE - 1) / 2;
 const MAX_PIXEL_RATIO = 2;
 const FACING_CAMERA = 2;
 
@@ -46,8 +43,8 @@ export interface ArenaRendererHandle {
   dispose(): void;
 }
 
-function isGridCoord(value: number): boolean {
-  return Number.isInteger(value) && value >= 0 && value < GRID_SIZE;
+function isGridCoord(value: number, size: number): boolean {
+  return Number.isInteger(value) && value >= 0 && value < size;
 }
 
 function isSeat(value: number): boolean {
@@ -62,7 +59,7 @@ function getCappedPixelRatio(): number {
 function createCharacter(seat: number, isOwn: boolean, selectedSkin?: number, ownName = "YOU"): Character {
   const skin = selectedSkin ?? seat % MAX_SEATS;
   const label = isOwn ? ownName : `P${seat + 1}`;
-  const tagColor = isOwn ? "#ffd37a" : "#ff8a8a";
+  const tagColor = isOwn ? "#ffff80" : "#ff8a8a";
   const character = new Character(skin, label, tagColor);
   character.setRing(isOwn ? COLOR_RING_OWN : COLOR_RING_OPPONENT);
   return character;
@@ -228,7 +225,7 @@ export class ArenaView implements ArenaRendererHandle {
 
     const canvas = document.createElement("canvas");
     canvas.setAttribute("role", "img");
-    canvas.setAttribute("aria-label", `Ephirum 8 by 8 tactical arena view — ${this.map.name}`);
+    canvas.setAttribute("aria-label", `Ephirum ${this.map.gridSize} by ${this.map.gridSize} tactical arena view — ${this.map.name}`);
     canvas.style.display = "block";
     canvas.style.width = "100%";
     canvas.style.height = "100%";
@@ -314,7 +311,7 @@ export class ArenaView implements ArenaRendererHandle {
     if (this.objectiveCoord) {
       this.objectiveCoord = this.map.practiceEntry.objective;
     }
-    this.canvas.setAttribute("aria-label", `Ephirum 8 by 8 tactical arena view — ${this.map.name}`);
+    this.canvas.setAttribute("aria-label", `Ephirum ${this.map.gridSize} by ${this.map.gridSize} tactical arena view — ${this.map.name}`);
     this.disposeMapDiorama();
     this.camera = this.createCameraForMode();
     this.buildMapDiorama();
@@ -343,8 +340,8 @@ export class ArenaView implements ArenaRendererHandle {
 
     if (
       !isSeat(view.seat) ||
-      !isGridCoord(view.own.x) ||
-      !isGridCoord(view.own.y) ||
+      !isGridCoord(view.own.x, this.map.gridSize) ||
+      !isGridCoord(view.own.y, this.map.gridSize) ||
       !Number.isInteger(view.own.hp) ||
       view.own.hp < 0 ||
       view.own.hp > 3 ||
@@ -368,8 +365,8 @@ export class ArenaView implements ArenaRendererHandle {
       if (
         !isSeat(opponent.seat) ||
         opponent.seat === view.seat ||
-        !isGridCoord(opponent.x) ||
-        !isGridCoord(opponent.y) ||
+        !isGridCoord(opponent.x, this.map.gridSize) ||
+        !isGridCoord(opponent.y, this.map.gridSize) ||
         view.own.hp === 0 ||
         Math.abs(opponent.x - view.own.x) + Math.abs(opponent.y - view.own.y) > VISIBILITY_RANGE
       ) {
@@ -389,7 +386,7 @@ export class ArenaView implements ArenaRendererHandle {
       }
       this.resetTileColors();
     } else {
-      const ownSkin = hints?.ownSkin !== undefined && Number.isInteger(hints.ownSkin) && hints.ownSkin >= 0 && hints.ownSkin < 3 ? hints.ownSkin : view.seat % MAX_SEATS;
+      const ownSkin = hints?.ownSkin !== undefined && Number.isInteger(hints.ownSkin) && hints.ownSkin >= 0 && hints.ownSkin < SKINS.length ? hints.ownSkin : view.seat % MAX_SEATS;
       const ownName = hints?.ownName?.trim().slice(0, 24) || "YOU";
       this.canvas.dataset.name = ownName;
       this.canvas.dataset.skin = String(ownSkin);
@@ -514,12 +511,12 @@ export class ArenaView implements ArenaRendererHandle {
   private buildTileMesh(): THREE.InstancedMesh {
     const tileGeometry = new THREE.BoxGeometry(0.95, 0.06, 0.95);
     const tileMaterial = new THREE.MeshLambertMaterial({ color: 0xffffff });
-    const tiles = new THREE.InstancedMesh(tileGeometry, tileMaterial, TILE_COUNT);
+    const tiles = new THREE.InstancedMesh(tileGeometry, tileMaterial, this.map.gridSize ** 2);
     const matrix = new THREE.Matrix4();
-    for (let y = 0; y < GRID_SIZE; y++) {
-      for (let x = 0; x < GRID_SIZE; x++) {
+    for (let y = 0; y < this.map.gridSize; y++) {
+      for (let x = 0; x < this.map.gridSize; x++) {
         matrix.makeTranslation(x, -0.03, y);
-        tiles.setMatrixAt(y * GRID_SIZE + x, matrix);
+        tiles.setMatrixAt(y * this.map.gridSize + x, matrix);
       }
     }
     tiles.instanceMatrix.needsUpdate = true;
@@ -546,20 +543,20 @@ export class ArenaView implements ArenaRendererHandle {
     key.position.set(p.keyPos[0], p.keyPos[1], p.keyPos[2]);
     this.mapGroup.add(hemi, key);
 
-    // Deep stepped plinth underneath the 8x8 arena
-    const plinthGeo = new THREE.BoxGeometry(GRID_SIZE + 0.6, 0.55, GRID_SIZE + 0.6);
+    // Deep stepped plinth underneath the 6x6 arena
+    const plinthGeo = new THREE.BoxGeometry(this.map.gridSize + 0.6, 0.55, this.map.gridSize + 0.6);
     const plinthMat = new THREE.MeshLambertMaterial({ color: p.plinth });
     const plinth = new THREE.Mesh(plinthGeo, plinthMat);
-    plinth.position.set(BOARD_CENTER, -0.32, BOARD_CENTER);
+    plinth.position.set((this.map.gridSize - 1) / 2, -0.32, (this.map.gridSize - 1) / 2);
     this.mapGroup.add(plinth);
     this.arenaGeometries.push(plinthGeo);
     this.arenaMaterials.push(plinthMat);
 
     // Surrounding dark bedrock shelf
-    const shelfGeo = new THREE.BoxGeometry(GRID_SIZE + 8.5, 0.6, GRID_SIZE + 8.5);
+    const shelfGeo = new THREE.BoxGeometry(this.map.gridSize + 8.5, 0.6, this.map.gridSize + 8.5);
     const shelfMat = new THREE.MeshLambertMaterial({ color: p.background });
     const shelf = new THREE.Mesh(shelfGeo, shelfMat);
-    shelf.position.set(BOARD_CENTER, -0.88, BOARD_CENTER);
+    shelf.position.set((this.map.gridSize - 1) / 2, -0.88, (this.map.gridSize - 1) / 2);
     this.mapGroup.add(shelf);
     this.arenaGeometries.push(shelfGeo);
     this.arenaMaterials.push(shelfMat);
@@ -567,8 +564,8 @@ export class ArenaView implements ArenaRendererHandle {
     // Inner grid lines spanning [-0.5, 7.5]
     const gridPositions: number[] = [];
     const min = -0.5;
-    const max = GRID_SIZE - 0.5;
-    for (let i = 1; i < GRID_SIZE; i++) {
+    const max = this.map.gridSize - 0.5;
+    for (let i = 1; i < this.map.gridSize; i++) {
       const coord = min + i;
       gridPositions.push(coord, 0.008, min, coord, 0.008, max);
       gridPositions.push(min, 0.008, coord, max, 0.008, coord);
@@ -728,9 +725,9 @@ export class ArenaView implements ArenaRendererHandle {
   }
 
   private resetTileColors(): void {
-    for (let y = 0; y < GRID_SIZE; y++) {
-      for (let x = 0; x < GRID_SIZE; x++) {
-        const index = y * GRID_SIZE + x;
+    for (let y = 0; y < this.map.gridSize; y++) {
+      for (let x = 0; x < this.map.gridSize; x++) {
+        const index = y * this.map.gridSize + x;
         const isObj =
           this.objectiveCoord && this.objectiveCoord.x === x && this.objectiveCoord.y === y;
         this.tiles.setColorAt(
@@ -745,9 +742,9 @@ export class ArenaView implements ArenaRendererHandle {
   }
 
   private highlightSightRange(ownX: number, ownY: number): void {
-    for (let y = 0; y < GRID_SIZE; y++) {
-      for (let x = 0; x < GRID_SIZE; x++) {
-        const index = y * GRID_SIZE + x;
+    for (let y = 0; y < this.map.gridSize; y++) {
+      for (let x = 0; x < this.map.gridSize; x++) {
+        const index = y * this.map.gridSize + x;
         const even = (x + y) % 2 === 0;
         const dist = Math.abs(x - ownX) + Math.abs(y - ownY);
         const isObj =

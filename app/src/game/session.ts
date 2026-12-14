@@ -154,6 +154,7 @@ export class OfflineSession {
     scene.resetMemory();
     sfx.ambience(true);
     this.buildHud();
+    this.coach("first-controls", "Move with WASD, arrows or the touch pad. Attack with Space or the sword button. Stop moving to wait.", 10000);
     scene.setViewer(-100, -100, false);
 
     const syncAll = () => {
@@ -1133,7 +1134,7 @@ export class OfflineSession {
       <div class="center-banner" data-banner></div>
       <div class="coach" data-coach></div>
       <div class="bottom">
-        <div class="keys hide-touch">${key("WASD")} move · ${key("SPACE")} attack · ${key("F")} bow · ${key("E")} power · ${key("H")} help</div>
+        <div class="keys hide-touch">${key("WASD")} move · ${key("SPACE")} attack · release keys to wait · ${key("F")} bow · ${key("E")} power · ${key("H")} help</div>
         <div class="hearts" data-hearts></div>
         <div class="hotbar" role="group" aria-label="Equipment hotbar">
           <button type="button" class="slot" data-slot="0" aria-label="Melee weapon (Space)"><span class="key">␣</span><img data-sword-icon src="${ICONS.woodSword()}" alt="sword"/></button>

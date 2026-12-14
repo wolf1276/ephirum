@@ -35,3 +35,11 @@ test("rejects malformed snapshots and identity", () => {
   for (const seat of [-1,6,1.2]) assert.throws(() => decodeAuthorizedView(seat,1n,hidden()));
   assert.throws(() => decodeAuthorizedView(0,0n,hidden()));
 });
+
+
+test("SDK visibility booleans normalize without accepting boolean coordinates", async () => {
+  const { normalizeDecryptedView } = await import("../src/lib/zama/view.ts");
+  const values: unknown[] = [0n,0n,3n,...Array.from({length:5},()=>[false,255n,255n]).flat()];
+  assert.equal(decodeAuthorizedView(0,1n,normalizeDecryptedView(values)).opponents[0].visible,false);
+  values[0]=false; assert.throws(()=>normalizeDecryptedView(values));
+});

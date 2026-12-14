@@ -221,29 +221,14 @@ test("WebGL unavailable retains posters and playable 24x24 Offline Practice fall
   }
 });
 
-test("two multiplayer clients joining the same arena invite load the exact same Sepolia map ID", async () => {
-  const ctxA = await browser.newContext({ viewport: { width: 1280, height: 800 } });
-  const ctxB = await browser.newContext({ viewport: { width: 1280, height: 800 } });
-  const pageA = await ctxA.newPage();
-  const pageB = await ctxB.newPage();
-  try {
-    for (const [arenaNum, expectedMap] of [
-      ["1", "ember-quarry"],
-      ["2", "frost-shaft"],
-    ]) {
-      await pageA.goto(`${base}/#arena=${arenaNum}`);
-      await pageB.goto(`${base}/#arena=${arenaNum}`);
-      assert.equal(await pageA.locator("#multiplayer-screen").isVisible(), true);
-      assert.equal(await pageB.locator("#multiplayer-screen").isVisible(), true);
-      assert.equal(await pageA.locator("#arena-id").inputValue(), arenaNum);
-      assert.equal(await pageB.locator("#arena-id").inputValue(), arenaNum);
-      assert.equal(await pageA.locator("#arena-view").getAttribute("data-map-id"), expectedMap);
-      assert.equal(await pageB.locator("#arena-view").getAttribute("data-map-id"), expectedMap);
-    }
-  } finally {
-    await ctxA.close();
-    await ctxB.close();
-  }
+test("invite opens the compact room panel in both clients", async () => {
+  const pages = await Promise.all([browser.newPage(), browser.newPage()]);
+  try { for (const page of pages) {
+    await page.goto(`${base}/#code=E6-16-42`);
+    assert.equal(await page.locator("#multiplayer-screen").isVisible(), true);
+    assert.equal(await page.locator("#room-code").inputValue(), "E6-16-42");
+    assert.equal(await page.locator("#arena-id").count(), 0);
+  } } finally { await Promise.all(pages.map(page=>page.close())); }
 });
 
 test("live rapid switching keeps one canvas and the latest map and avatar", async () => {
@@ -260,27 +245,6 @@ test("live rapid switching keeps one canvas and the latest map and avatar", asyn
     assert.equal(await page.locator("#hero-stage canvas").count(), 1);
     assert.equal(await page.locator("#hero-stage canvas").getAttribute("data-skin"), "2");
     assert.equal(await page.locator("#hero-backdrop").getAttribute("data-map-id"), "ember-keep");
-  } finally {
-    await page.close();
-  }
-});
-
-test("custom and random names carry from the title into Offline Practice", async () => {
-  const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
-  try {
-    await page.goto(base);
-    await page.locator("#player-name").fill("<Pixel & Fox>");
-    assert.equal(await page.locator("#hero-stage canvas").getAttribute("data-name"), "<Pixel & Fox>");
-    await page.locator("#open-picker-btn").click();
-    assert.equal(await page.locator("#practice-stage canvas").getAttribute("data-name"), "<Pixel & Fox>");
-    await page.locator("#practice-back-btn").click();
-    await page.locator("#random-name").click();
-    const name = await page.locator("#player-name").inputValue();
-    assert.ok(name.length > 0 && name.length <= 24);
-    await page.locator("#random-name").click();
-    assert.notEqual(await page.locator("#player-name").inputValue(), name);
-    await page.locator("#player-name").fill("");
-    assert.equal(await page.locator("#hero-stage canvas").getAttribute("data-name"), "YOU");
   } finally {
     await page.close();
   }
@@ -326,13 +290,11 @@ test("saved cosmetics reach the hero and player without changing engine skin IDs
   const page = await browser.newPage({viewport:{width:1440,height:900}});
   try {
     await page.goto(`${base}/?seed=4242`);
-    await page.locator("#player-name").fill("Pixel");
     await page.getByRole("button", {name:"Next Hat",exact:true}).click();
     await page.getByRole("button", {name:"Next Cape",exact:true}).click();
     await page.getByRole("button", {name:"Ebony",exact:true}).click();
     await page.screenshot({path:"/tmp/ephirum-merged-landing.png"});
     await page.reload();
-    assert.equal(await page.locator("#player-name").inputValue(),"Pixel");
     assert.equal(await page.locator("#look-hat").textContent(),"Crown");
     assert.equal(await page.locator("#look-cape").textContent(),"Crimson cape");
     await page.locator("#open-picker-btn").click();

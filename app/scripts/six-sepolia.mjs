@@ -32,16 +32,29 @@ async function main() {
     const previous = journal.transactions[label];
     if (previous) {
       const receipt = await provider.getTransactionReceipt(previous.hash);
-      if (!receipt || receipt.status !== 1) throw Error("Prior transaction unresolved/reverted; investigate journal, never resend");
-      previous.status = "confirmed"; previous.blockNumber = receipt.blockNumber; save(); return receipt;
+      if (!receipt) throw Error("Prior inclusion unknown; investigate, never resend");
+      if (receipt.status === 1) {
+        previous.status = "confirmed"; previous.blockNumber = receipt.blockNumber; save(); return receipt;
+      }
+      if (receipt.status !== 0 || process.env.EPHIRUM_SIX_RETRY_CONFIRMED_REVERT !== label) throw Error("Prior transaction reverted; investigate before an explicit retry");
+      journal.transactions[`${label}:reverted:${previous.nonce}`] = {...previous,status:"reverted",blockNumber:receipt.blockNumber,gasUsed:receipt.gasUsed.toString()};
+      delete journal.transactions[label]; save();
     }
     const fees = await provider.getFeeData();
     const ceiling = 50_000_000n;
     if (!fees.maxFeePerGas || fees.maxFeePerGas > ceiling) throw Error("Fee ceiling exceeded");
     const nonce = await provider.getTransactionCount(signer.address, "pending");
     if (nonce !== await provider.getTransactionCount(signer.address, "latest")) throw Error("Pending nonce requires reconciliation");
-    const gas = await signer.estimateGas(request);
-    const gasLimit = gas * 120n / 100n;
+    let gas;
+    try { gas = await signer.estimateGas(request); }
+    catch (error) {
+      journal.preflightFailures ??= [];
+      journal.preflightFailures.push({label,code:error?.code ?? null,selector:typeof error?.data === "string" ? error.data.slice(0,10) : null,broadcast:false,at:new Date().toISOString()});
+      save(); throw error;
+    }
+    // Concurrent damage estimates omit the final seat's encrypted outcome calculation.
+    const estimatedLimit = gas * 120n / 100n;
+    const gasLimit = label.includes("resolveDamage") && estimatedLimit < 8_000_000n ? 8_000_000n : estimatedLimit;
     if (await provider.getBalance(signer.address) < gasLimit * fees.maxFeePerGas + (request.value ?? 0n)) throw Error("Insufficient approved test funds");
     const populated = await signer.populateTransaction({...request,nonce,gasLimit,maxFeePerGas:fees.maxFeePerGas,maxPriorityFeePerGas:fees.maxPriorityFeePerGas,chainId:11155111});
     const signed = await signer.signTransaction(populated);
@@ -83,4 +96,9 @@ async function main() {
     await runMatch({journal,save,send,wallets,provider,artifact});
   } else throw Error("Use fund, deploy or match");
 }
-main().catch(error => { console.error(`Stopped safely (${error?.code ?? error?.name ?? "error"}). Inspect sepolia-six.json; no blind retry. Provider payloads suppressed.`); process.exitCode=1; }).finally(()=>provider.destroy());
+const keepAlive = setInterval(() => {}, 1000);
+try { await main(); }
+catch (error) { console.error(`Stopped safely (${error?.code ?? error?.name ?? "error"}). Inspect sepolia-six.json; no blind retry. Provider payloads suppressed.`); process.exitCode=1; }
+finally { clearInterval(keepAlive); provider.destroy(); }
+// Native SDK worker pools may retain handles after dispose; all awaited operations finished above.
+process.exit(process.exitCode ?? 0);

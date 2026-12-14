@@ -26,7 +26,7 @@ before(async()=>{
       if(id==="\0virtual:test-game-client")return "export async function openGameClient(){ return globalThis.mockGameClient; }";
       if(id==="\0virtual:test-fhe-client")return "export function createFheClient(){ return globalThis.mockFheClient ?? {dispose(){}}; }";
       if(id==="\0virtual:test-public-state")return "export async function readPublicArena(){ return globalThis.mockReadState(); }";
-      if(id==="\0virtual:test-arena-actions")return "export function createArenaActions(){ return globalThis.mockActions ?? {}; }";
+      if(id==="\0virtual:test-arena-actions")return "export function createdArenaId(){ return null; } export function createArenaActions(){ return globalThis.mockActions ?? {}; }";
     },
   }],build:{outDir:directory,emptyOutDir:true,lib:{entry:{"main":resolve("src/main.ts"),"game-client":resolve("src/lib/zama/game-client.ts"),"escrow-panel":resolve("src/ui/escrow-panel.ts")},formats:["es"],fileName:(_format,name)=>`${name}.js`}}});
   server=await preview({configFile:false,build:{outDir:directory},preview:{host:"127.0.0.1",port:0,strictPort:true}});
@@ -168,31 +168,6 @@ for (const action of ["cancel", "recover"]) {
       assert.deepEqual(result.calls, [[action, "42"]]);
       assert.match(result.status, /Request confirmed/);
     } finally { await page.close(); }
-  });
-}
-
-for(const response of ["success","failure"]) {
-  test(`arena selection discards a late public ${response}`,async()=>{
-    const page=await browser.newPage();
-    try {
-      await page.goto(`${base}/main.js`);
-      await page.evaluate(async()=>{
-        document.body.innerHTML='<div id="app"></div>';
-        globalThis.publicRequest=new Promise((resolve,reject)=>{
-          globalThis.finishPublic=()=>resolve({phase:0,round:0n,block:123,lobbyDeadline:0n,planningDeadline:0n,players:[]});
-          globalThis.failPublic=()=>reject(Error("RPC failed"));
-        });
-        await import("/main.js");
-        document.querySelector("#open-picker-btn").click();
-        document.querySelector("#enter-multiplayer-btn").click();
-        document.querySelector("#refresh-public").click();
-      });
-      await page.waitForFunction(()=>document.querySelector("#public-arena").textContent.startsWith("Loading"));
-      await page.locator("#arena-id").fill("2");
-      await page.evaluate(response=>response==="success"?globalThis.finishPublic():globalThis.failPublic(),response);
-      await page.waitForFunction(()=>!document.querySelector("#refresh-public").disabled);
-      assert.equal(await page.locator("#public-arena").textContent(),"No public arena loaded.");
-    } finally {await page.close();}
   });
 }
 

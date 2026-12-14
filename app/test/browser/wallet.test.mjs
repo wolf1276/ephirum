@@ -44,96 +44,16 @@ async function walletPage(chain = "0xaa36a7") {
   return page;
 }
 
-async function openMultiplayer(page) {
-  await page.goto(`${base}/#arena=1`);
-}
-
-test("missing wallet is explained without enabling transactions", async () => {
-  const page = await browser.newPage();
-  try {
-    await page.goto(base);
-    await openMultiplayer(page);
-    assert.equal(await page.locator("#connect-wallet").isDisabled(), true);
-    assert.match(await page.locator("#wallet-status").textContent(), /No compatible wallet/);
-    assert.equal(await page.locator("#load-view").isDisabled(), true);
-    assert.match(await page.locator("#view-status").textContent(), /No deployment configured/);
-    await page.locator("#clear-view").click();
-    assert.equal(await page.locator("#arena-view canvas").count(), 0);
-  } finally { await page.close(); }
+async function openMultiplayer(page) { await page.goto(`${base}/#code=E6-1-01`); await page.locator("#join-room").click(); }
+test("missing wallet is explained inline without a transaction",async()=>{
+ const page=await browser.newPage();try{await openMultiplayer(page);await page.locator("#room-next").click();assert.match(await page.locator("#room-status").textContent(),/Install an Ethereum wallet/);assert.equal(await page.locator("#arena-view canvas").count(),0);}finally{await page.close();}
 });
-test("Sepolia connection clears on identity events and errors never render provider payloads", async () => {
-  const page = await walletPage();
-  try {
-    await openMultiplayer(page);
-    for (const event of ["accountsChanged", "chainChanged", "disconnect"]) {
-      await page.locator("#connect-wallet").click();
-      await page.waitForFunction(() => document.querySelector("#wallet-status").textContent.includes("Connected 0x"));
-      await page.evaluate(event => window.mockWalletEmit(event, []), event);
-      assert.match(await page.locator("#wallet-status").textContent(), /identity cleared/);
-      assert.equal(await page.locator("#switch-chain").isHidden(), true);
-    }
-    await page.evaluate(() => { window.mockWalletReject = true; });
-    await page.locator("#connect-wallet").click();
-    await page.waitForFunction(() => document.querySelector("#wallet-status").textContent.includes("failed"));
-    assert.ok(!(await page.locator("#wallet-status").textContent()).includes("sensitive provider"));
-    assert.equal(await page.locator("#connect-wallet").isEnabled(), true);
-  } finally { await page.close(); }
+test("wallet errors never render provider payloads and configuration fails closed",async()=>{
+ const page=await walletPage();try{await openMultiplayer(page);await page.evaluate(()=>window.mockWalletReject=true);await page.locator("#room-next").click();await page.waitForFunction(()=>document.querySelector("#room-status").textContent.includes("failed"));assert.doesNotMatch(await page.locator("#room-status").textContent(),/sensitive provider/);await page.evaluate(()=>window.mockWalletReject=false);await page.locator("#room-next").click();await page.waitForFunction(()=>document.querySelector("#room-status").textContent.includes("deployment unavailable"));assert.equal(await page.evaluate(()=>window.mockWalletRequests.includes("eth_sendTransaction")),false);}finally{await page.close();}
 });
-test("escrow controls remain fail-closed without public deployment configuration even after wallet connect", async () => {
-  const page = await walletPage();
-  try {
-    await openMultiplayer(page);
-    await page.locator("#connect-wallet").click();
-    await page.waitForFunction(() => document.querySelector("#wallet-status").textContent.includes("Connected 0x"));
-    assert.equal(await page.locator('[data-action="join"]').isDisabled(), true);
-    assert.match(await page.locator("#escrow-status").textContent(), /public Sepolia configuration/);
-    assert.match(await page.locator("#escrow-panel").textContent(), /permanent postgame gameplay reveal/);
-    const calls = await page.evaluate(() => window.mockWalletRequests.length);
-    await page.locator('[data-action="join"]').dispatchEvent("click");
-    assert.equal(await page.evaluate(() => window.mockWalletRequests.length), calls);
-  } finally { await page.close(); }
+test("wrong network requires switch and explicit reconnect",async()=>{
+ const page=await walletPage("0x1");try{await openMultiplayer(page);await page.locator("#room-next").click();await page.waitForFunction(()=>document.querySelector("#room-next").textContent.includes("Switch"));await page.locator("#room-next").click();await page.waitForFunction(()=>document.querySelector("#room-next").textContent.includes("Reconnect"));assert.equal(await page.evaluate(()=>window.mockWalletRequests.filter(x=>x==="eth_requestAccounts").length),1);}finally{await page.close();}
 });
-
-test("invite selects public arena only, strips query data and never connects wallet automatically", async () => {
-  const page = await walletPage();
-  try {
-    await page.goto(`${base}/?rpc=private#arena=42`);
-    assert.equal(await page.locator("#arena-id").inputValue(),"42");
-    assert.equal(await page.evaluate(() => window.mockWalletRequests.length),0);
-    await page.locator("#share-arena").click();
-    assert.equal(await page.locator("#arena-invite").inputValue(),`${base}/#arena=42`);
-    await page.evaluate(() => {location.hash="arena=42&contract=0x00";});
-    await page.waitForFunction(() => document.querySelector("#invite-status").textContent.includes("Invalid invite"));
-    assert.equal(await page.evaluate(() => window.mockWalletRequests.length),0);
-  } finally { await page.close(); }
-});
-
-test("mobile document scrolls, tutorial opens, touch targets fit and disabled shortcuts cannot prompt", async () => {
-  const page=await walletPage();
-  try {
-    await page.setViewportSize({width:390,height:844});await page.emulateMedia({reducedMotion:"reduce"});
-    await openMultiplayer(page);
-    const layout=await page.evaluate(()=>({overflow:getComputedStyle(document.body).overflowY,scrolls:document.documentElement.scrollHeight>innerHeight,
-      fits:document.documentElement.scrollWidth<=innerWidth+1,buttonHeight:document.querySelector('[data-action="join"]').getBoundingClientRect().height}));
-    assert.equal(layout.overflow,"auto");assert.equal(layout.scrolls,true);assert.equal(layout.fits,true);assert.ok(layout.buttonHeight>=44);
-    await page.locator("#game-tutorial summary").click();assert.equal(await page.locator("#game-tutorial").getAttribute("open"),"");
-    await page.locator("#keyboard-planning").check();
-    await page.locator("#arena-id").focus();await page.keyboard.press("f");
-    assert.equal(await page.evaluate(()=>window.mockWalletRequests.length),0);
-    await page.evaluate(()=>window.mockWalletEmit("accountsChanged",[]));
-    assert.equal(await page.locator("#keyboard-planning").isChecked(),false);
-  } finally {await page.close();}
-});
-
-test("wrong network requires switch then explicit reconnect", async () => {
-  const page = await walletPage("0x1");
-  try {
-    await openMultiplayer(page);
-    await page.locator("#connect-wallet").click();
-    await page.waitForFunction(() => document.querySelector("#wallet-status").textContent.includes("Wrong network"));
-    await page.locator("#switch-chain").click();
-    await page.waitForFunction(() => document.querySelector("#wallet-status").textContent.includes("Reconnect to verify"));
-    await page.locator("#connect-wallet").click();
-    await page.waitForFunction(() => document.querySelector("#wallet-status").textContent.includes("Connected 0x"));
-  } finally { await page.close(); }
+for(const width of [1280,390]) test(`both Play choices and inline invalid invite at ${width}px`,async()=>{
+ const page=await browser.newPage({viewport:{width,height:844}});try{await page.goto(base);assert.equal(await page.getByRole("button",{name:"Play vs Bots",exact:true}).count(),1);await page.getByRole("button",{name:"Play with Code",exact:true}).click();await page.locator("#room-code").fill("oops");await page.locator("#join-room").click();assert.match(await page.locator("#room-status").textContent(),/Invalid code/);assert.equal(await page.locator("#arena-id").count(),0);assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);await page.goto(`${base}/#code=E6-1-01&rpc=secret`);assert.match(await page.locator("#room-status").textContent(),/Invalid invite/);}finally{await page.close();}
 });

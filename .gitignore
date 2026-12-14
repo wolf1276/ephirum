@@ -22,3 +22,4 @@ graphify-out/.graphify_build_state.json
 
 # Local dated graph backups are not the current published graph.
 graphify-out/20??-??-??/
+.vercel

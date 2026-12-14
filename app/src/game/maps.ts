@@ -1,4 +1,4 @@
-export type ArenaMapId = "ember-quarry" | "frost-shaft" | "moss-courtyard" | "amethyst-vault";
+export type ArenaMapId = "ember-quarry" | "frost-shaft" | "moss-courtyard" | "amethyst-vault" | "six-arena";
 
 export type VoxelKind =
   | "rock"
@@ -97,7 +97,7 @@ export interface ArenaMapDefinition {
   readonly id: ArenaMapId;
   readonly name: string;
   readonly difference: string;
-  readonly gridSize: 8;
+  readonly gridSize: 6 | 8;
   readonly palette: MapPalette;
   readonly blockedTiles: readonly GridCoord[];
   readonly voxels: readonly VoxelBlock[];
@@ -460,7 +460,17 @@ export function heroSpawnForMap(map: ArenaMapDefinition): GridCoord {
     map.voxels.every(block => block.y < 0 || Math.abs(block.x-tile.x) >= 0.9 || Math.abs(block.z-tile.y) >= 0.9)) ?? map.practiceEntry.playerSpawn;
 }
 
+export const SIX_ARENA_MAP: ArenaMapDefinition = Object.freeze({
+  ...EMBER_QUARRY_MAP, id: "six-arena", name: "Ephirum 6×6", gridSize: 6,
+  difference: "Six players. Simultaneous turns. Every tile is traversable.",
+  blockedTiles: Object.freeze([]), voxels: Object.freeze([]), torches: Object.freeze([]),
+  spawns: Object.freeze(Array.from({length: 6}, (_, seat) => Object.freeze({seat, minX: (seat % 3) * 2, maxX: (seat % 3) * 2 + 1, minY: seat < 3 ? 0 : 4, maxY: seat < 3 ? 3 : 5}))),
+  practiceEntry: Object.freeze({playerSpawn: Object.freeze({x:0,y:0}), objective: Object.freeze({x:2,y:2,label:"Arena"})}),
+  matchCamera: Object.freeze({halfExtent: 4.2, position: Object.freeze([3, 9, 10] as const), target: Object.freeze([2.5, 0, 2.5] as const)}),
+});
+
 export const ARENA_MAPS: readonly ArenaMapDefinition[] = Object.freeze([
+  SIX_ARENA_MAP,
   EMBER_QUARRY_MAP,
   FROST_SHAFT_MAP,
   MOSS_COURTYARD_MAP,
@@ -483,7 +493,7 @@ export function isBlockedTile(map: ArenaMapDefinition, x: number, y: number): bo
 export function mapIdForArenaId(arenaId: bigint): ArenaMapId {
   if (arenaId < 1n) return DEFAULT_MAP_ID;
   const index = Number((arenaId - 1n) % 2n);
-  return ARENA_MAPS[index].id;
+  return [EMBER_QUARRY_MAP, FROST_SHAFT_MAP][index].id;
 }
 
 /** Parses an optional ?map=<id> query parameter strictly against the public map allowlist. */

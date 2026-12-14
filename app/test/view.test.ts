@@ -41,5 +41,8 @@ test("SDK visibility booleans normalize without accepting boolean coordinates", 
   const { normalizeDecryptedView } = await import("../src/lib/zama/view.ts");
   const values: unknown[] = [0n,0n,3n,...Array.from({length:5},()=>[false,255n,255n]).flat()];
   assert.equal(decodeAuthorizedView(0,1n,normalizeDecryptedView(values)).opponents[0].visible,false);
-  values[0]=false; assert.throws(()=>normalizeDecryptedView(values));
+  for (const converted of [values.map(value=>typeof value==="bigint"?Number(value):value),values.map(value=>typeof value==="bigint"?value.toString():value)]) {
+    assert.equal(decodeAuthorizedView(0,1n,normalizeDecryptedView(converted)).own.hp,3);
+  }
+  for(const invalid of [false,"00","256","-1","3.0",NaN,{},undefined]) { values[0]=invalid; assert.throws(()=>normalizeDecryptedView(values)); }
 });

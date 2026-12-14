@@ -1,0 +1,16 @@
+{
+  "chainId": 11155111,
+  "arena": "0x168339078Cb3A31196C732Db6252218836749f78",
+  "account": "0xA74Cc57C711A862A53b19925FbBe5316cEABE66E",
+  "hash": "0x09eb9db8ff93ea4f9aaa1349b095ad49e1edf3d08a5052422c551239879d17b6",
+  "nonce": 22,
+  "status": "confirmed",
+  "blockNumber": 12337587,
+  "arenaId": "2",
+  "code": "E6-2-02",
+  "invite": "https://ephirum-six-player.vercel.app/#code=E6-2-02",
+  "copyCode": true,
+  "copyInvite": true,
+  "friendPrefill": true,
+  "width": 390
+}

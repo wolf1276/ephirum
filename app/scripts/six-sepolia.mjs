@@ -4,7 +4,7 @@ import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 
 const root = fileURLToPath(new URL("../../", import.meta.url));
-const journalPath = `${root}zama/deployments/sepolia-six.json`;
+const journalPath = `${root}zama/deployments/${process.env.EPHIRUM_SIX_BROWSER_ROUND === "2" ? "sepolia-six-browser.json" : "sepolia-six.json"}`;
 const secretPath = "/home/ahir/.local/share/ephirum/sepolia-six-player/signers.json";
 const expected = ["0x24E7777904e3170f5D79B99c10077674344b8E9B", "0xA74Cc57C711A862A53b19925FbBe5316cEABE66E", "0x5699aCD564459b72d5773E257F6d9498E1b158c9", "0x3bEDB46e747717F28668946AaA4DaAC5e6B244D8", "0xd2fDC02166C1961b375d538EeB94a46CBA197d1E", "0x1858DCFa0AEf758ed797d88d9622ddDCd5da10E0", "0xACDD6f4D9Bc382a9b46685180699bC2b870A4F1E"];
 const provider = new JsonRpcProvider("https://ethereum-sepolia-rpc.publicnode.com", 11155111, { staticNetwork: true });
@@ -43,8 +43,14 @@ async function main() {
     const fees = await provider.getFeeData();
     const ceiling = 50_000_000n;
     if (!fees.maxFeePerGas || fees.maxFeePerGas > ceiling) throw Error("Fee ceiling exceeded");
-    const nonce = await provider.getTransactionCount(signer.address, "pending");
-    if (nonce !== await provider.getTransactionCount(signer.address, "latest")) throw Error("Pending nonce requires reconciliation");
+    let nonce = Number(BigInt(await provider.send("eth_getTransactionCount",[signer.address,"pending"])));
+    let latestNonce = Number(BigInt(await provider.send("eth_getTransactionCount",[signer.address,"latest"])));
+    for(let attempt=0;nonce!==latestNonce && attempt<3;attempt++) {
+      await new Promise(done=>setTimeout(done,500));
+      nonce=Number(BigInt(await provider.send("eth_getTransactionCount",[signer.address,"pending"])));
+      latestNonce=Number(BigInt(await provider.send("eth_getTransactionCount",[signer.address,"latest"])));
+    }
+    if(nonce!==latestNonce)throw Error("Pending nonce requires reconciliation");
     let gas;
     try { gas = await signer.estimateGas(request); }
     catch (error) {
@@ -98,7 +104,10 @@ async function main() {
 }
 const keepAlive = setInterval(() => {}, 1000);
 try { await main(); }
-catch (error) { console.error(`Stopped safely (${error?.code ?? error?.name ?? "error"}). Inspect sepolia-six.json; no blind retry. Provider payloads suppressed.`); process.exitCode=1; }
+catch (error) {
+ if(journal) { const allowed=["Pending nonce requires reconciliation","Prior inclusion unknown; investigate, never resend","Fee ceiling exceeded","Insufficient approved test funds"];
+  journal.toolingBlocker=allowed.includes(error?.message)?error.message:error?.code??error?.name??"error";save(); }
+ console.error(`Stopped safely (${error?.code ?? error?.name ?? "error"}). Inspect sepolia-six.json; no blind retry. Provider payloads suppressed.`); process.exitCode=1; }
 finally { clearInterval(keepAlive); provider.destroy(); }
 // Native SDK worker pools may retain handles after dispose; all awaited operations finished above.
 process.exit(process.exitCode ?? 0);

@@ -32,7 +32,7 @@ export function mountRoomPanel(container: HTMLElement, canvas: HTMLElement, show
   try { config = readPublicConfig(import.meta.env); } catch { /* Fail closed at the action boundary. */ }
   const ethereum = (window as Window & { ethereum?: WalletProvider }).ethereum;
   let client: Client | undefined, session: WalletSession | undefined, renderer: ArenaView | undefined;
-  let id: bigint | undefined, busy = false, generation = 0, paused = false, creating = false, active = false;
+  let id: bigint | undefined, busy = false, polling = false, generation = 0, paused = false, creating = false, active = false;
   let step: "connect" | "switch" | "mint" | "authorize" | "join" | "confirm" | "advance" = "connect";
   let minted = false, viewedRound = 0n, timer: ReturnType<typeof setTimeout> | undefined;
   const now = () => BigInt(Math.floor(Date.now() / 1000));
@@ -81,9 +81,20 @@ export function mountRoomPanel(container: HTMLElement, canvas: HTMLElement, show
     }
   };
   const poll = async () => {
-    if (!active || busy || paused || !id || !client) return;
+    if (!active || busy || polling || paused || !id || !client) return;
     const version = generation, selected = id, c = client;
-    busy = true;
+    polling = true;
+    let readingView = false;
+    const automatic = async (operation: () => Promise<unknown>) => {
+      if (busy || version !== generation || selected !== id || !active) return;
+      busy = true;
+      for (const button of container.querySelectorAll<HTMLButtonElement>("button")) button.disabled = true;
+      try { await operation(); }
+      finally {
+        busy = false;
+        for (const button of container.querySelectorAll<HTMLButtonElement>("button")) button.disabled = false;
+      }
+    };
     try {
       const state = await c.readState(selected);
       if (version !== generation || selected !== id || !active) return;
@@ -97,12 +108,14 @@ export function mountRoomPanel(container: HTMLElement, canvas: HTMLElement, show
       if (state.phase === 0) {
         clearView();
         if (!lobby.own) {
-          setStep(!minted ? "mint" : await c.operatorAuthorized() ? "join" : "authorize", !minted ? "Get free test tokens" : await c.operatorAuthorized() ? "Join · deposit 10 test tokens" : "Authorize entry · 1 hour");
+          const authorized = minted ? await c.operatorAuthorized() : false;
+          if (version !== generation || selected !== id || !active) return;
+          setStep(!minted ? "mint" : authorized ? "join" : "authorize", !minted ? "Get free test tokens" : authorized ? "Join · deposit 10 test tokens" : "Authorize entry · 1 hour");
           status.textContent = "Confirm each required wallet action to reserve and fund your seat.";
         } else if (!lobby.own.confirmed) { setStep("confirm", "Confirm seat funding"); status.textContent = "Seat reserved. Verify its funding proof."; }
         else if (!lobby.own.funded) { next.hidden = true; status.textContent = "Seat funding failed. This room cannot start; claim the actual receipt after expiry."; }
         else { next.hidden = true; status.textContent = "Waiting for six confirmed funded seats…"; }
-        if (lobby.ready && lobby.own) { status.textContent = "All six seats funded. Confirm the automatic start in your wallet."; await c.actions.start(selected); }
+        if (lobby.ready && lobby.own) { status.textContent = "All six seats funded. Confirm the automatic start in your wallet."; await automatic(() => c.actions.start(selected)); }
       } else if ([1, 7, 8].includes(state.phase)) {
         clearView(); next.hidden = true;
         status.textContent = state.phase === 7 ? `Match finished · player ${state.result} wins.` : state.phase === 8 ? "Match finished · draw." : "Room expired.";
@@ -113,34 +126,51 @@ export function mountRoomPanel(container: HTMLElement, canvas: HTMLElement, show
         if (!lobby.own?.funded) { clearView(); throw new RoomError("Only funded players may load an authorized view."); }
         if (state.phase === 2) {
           if (viewedRound !== state.round) {
-            clearView(); const view = await c.readView(selected);
+            clearView();
+            let view; readingView = true;
+            try { view = await c.readView(selected); }
+            catch (error) {
+              if (error instanceof Error && ["Snapshot became stale; refresh", "No active planning snapshot"].includes(error.message)) {
+                status.textContent = "The round changed while decrypting. Loading the current round…";
+                return;
+              }
+              throw error;
+            }
             if (version !== generation || selected !== id || !active) return;
             const { ArenaView } = await import("../game/arena-view");
             if (version !== generation || selected !== id || !active) return;
             canvas.hidden = false;
             renderer = new ArenaView(canvas, { mapId: "six-arena", showObjective: false });
-            renderer.render(view, { ownSkin: skin() }); viewedRound = view.round;
+            renderer.render(view, { ownSkin: skin() }); viewedRound = view.round; readingView = false;
           }
           el("room-planning").hidden = false;
           el("room-round").textContent = `Round ${state.round} · choose one encrypted action`;
-          for (const button of container.querySelectorAll<HTMLButtonElement>("[data-move]")) button.disabled = lobby.own.submitted;
+          for (const button of container.querySelectorAll<HTMLButtonElement>("[data-move]")) button.disabled = lobby.own.submitted || now() >= state.planningDeadline;
           status.textContent = lobby.own.submitted ? "Action confirmed. Waiting for the other players…" : "Move one tile, attack adjacent rivals, or wait. All moves resolve together.";
           if (state.players.every(player => player.submitted) || now() >= state.planningDeadline) {
-            clearView(); setStep("advance", "Resolve round");
-            if (lobby.own.seat === 0) await c.actions.resolveRound(selected, state.round);
+            setStep("advance", "Resolve round");
+            if (lobby.own.seat === 0) await automatic(() => c.actions.resolveRound(selected, state.round));
           }
         } else {
           clearView(); setStep("advance", "Continue match"); status.textContent = "Preparing the next encrypted state. Confirm the stage in your wallet.";
-          if (lobby.own.seat === 0) await advance(c, selected, state.phase, state.round);
+          if (lobby.own.seat === 0) await automatic(() => advance(c, selected, state.phase, state.round));
         }
       }
     } catch (error) {
       if (version === generation && active) {
         paused = true; retry.hidden = false;
+        const code = typeof error === "object" && error !== null && "code" in error && typeof error.code === "string" && /^[A-Z_]{2,40}$/.test(error.code) ? error.code : "UNAVAILABLE";
+        const knownMessages: Record<string,string> = {
+          "Invalid uint8 view plaintext":"VIEW_VALUE_TYPE", "Invalid decrypted snapshot length":"VIEW_LENGTH",
+          "Invalid own state":"VIEW_OWN", "Invalid view values":"VIEW_VALUES", "Impossible visible opponent":"VIEW_VISIBILITY",
+          "Failed to create WebGL context for ArenaView":"WEBGL_UNAVAILABLE",
+        };
+        status.dataset.errorCode = error instanceof Error ? knownMessages[error.message] ?? code : code;
+        status.dataset.errorName = error instanceof Error ? error.name : "unknown";
         status.textContent = c.tracker.snapshot() ? "Transaction inclusion uncertain. Check pending transaction before retrying."
-          : error instanceof RoomError ? error.message : "Invalid or unavailable room. Check the code, network and retry.";
+          : error instanceof RoomError ? error.message : readingView ? "Authorized snapshot unavailable. Check your decryption signature and retry." : "Invalid or unavailable room. Check the code, network and retry.";
       }
-    } finally { busy = false; schedule(); }
+    } finally { polling = false; schedule(); }
   };
   const advance = async (c: Client, selected: bigint, phase: number, round: bigint) => {
     if (phase === 0) return c.actions.cancelExpiredLobby(selected);

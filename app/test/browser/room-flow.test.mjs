@@ -49,3 +49,54 @@ for(const scenario of ["ambiguous","unknown"]) test(`creation ${scenario} cannot
 test("wallet identity changes clear authorized canvas",async()=>{
  const page=await browser.newPage();try{await mount(page);await create(page);await page.evaluate(()=>{state.phase=2;state.round=1n;state.planningDeadline=9999999999n;state.players=Array.from({length:6},(_,seat)=>({seat,address:seat===0?`0x${"1".repeat(40)}`:`p${seat}`,funded:true,confirmed:true,submitted:false}));});await page.waitForFunction(()=>globalThis.rendered,{timeout:7000});await page.evaluate(()=>emit("accountsChanged"));assert.equal(await page.locator("#canvas canvas").count(),0);assert.equal(await page.locator("#room-next").textContent(),"Connect wallet");}finally{await page.close();}
 });
+
+test("stale decryption retries reads without a wallet write",async()=>{
+ const page=await browser.newPage();try{
+  await mount(page);await create(page);
+  await page.evaluate(()=>{
+   let count=0;const original=mockClient.readView;mockClient.readView=async(...args)=>{calls.push("read-view");if(count++===0)throw Error("Snapshot became stale; refresh");return original(...args);};
+   state.phase=2;state.round=1n;state.planningDeadline=9999999999n;state.players=Array.from({length:6},(_,seat)=>({seat,address:seat===0?`0x${"1".repeat(40)}`:`p${seat}`,funded:true,confirmed:true,submitted:false}));
+  });
+  await page.waitForFunction(()=>globalThis.rendered,null,{timeout:10000});
+  assert.equal(await page.evaluate(()=>calls.filter(x=>x==="read-view").length),2);
+  assert.equal(await page.evaluate(()=>calls.includes("action")),false);
+ }finally{await page.close();}
+});
+
+test("copy remains responsive while a background room read is pending",async()=>{
+ const page=await browser.newPage();try{
+  await mount(page);await create(page);
+  await page.evaluate(()=>{mockClient.readState=()=>{globalThis.backgroundRead=true;return new Promise(resolve=>globalThis.finishRead=()=>resolve(state));};});
+  await page.waitForFunction(()=>globalThis.backgroundRead,null,{timeout:7000});
+  await page.locator("#copy-code").click();await page.waitForFunction(()=>globalThis.copied==="E6-16-42");
+  assert.equal(await page.evaluate(()=>copied),"E6-16-42");
+  await page.evaluate(()=>finishRead());
+ }finally{await page.close();}
+});
+
+test("the authorized board stays visible while the last submitted round awaits resolution",async()=>{
+ const page=await browser.newPage();try{
+  await mount(page);await create(page);
+  await page.evaluate(()=>{mockClient.actions.resolveRound=async()=>{calls.push("lock");return new Promise(()=>{});};state.phase=2;state.round=1n;state.planningDeadline=9999999999n;state.players=Array.from({length:6},(_,seat)=>({seat,address:seat===0?`0x${"1".repeat(40)}`:`p${seat}`,funded:true,confirmed:true,submitted:true}));});
+  await page.waitForFunction(()=>globalThis.rendered&&calls.includes("lock"),null,{timeout:7000});
+  assert.equal(await page.locator("#canvas canvas").isVisible(),true);
+  assert.equal(await page.locator("[data-move]").first().isDisabled(),true);
+ }finally{await page.close();}
+});
+
+for(const width of [1280,390]) test(`compact match HUD keeps every action visible at ${width}px`,async()=>{
+ const page=await browser.newPage({viewport:{width,height:844}});try{
+  await mount(page);await create(page);await page.addStyleTag({path:resolve("src/ui/style.css")});
+  await page.evaluate(()=>{
+   const shell=document.createElement("section");shell.className="ep-room-screen";
+   const panel=document.querySelector("#panel"),canvas=document.querySelector("#canvas");panel.className="ep-room-panel";canvas.className="ep-room-canvas";shell.append(canvas,panel);document.body.append(shell);
+   mockClient.actions.resolveRound=async()=>new Promise(()=>{});
+   state.phase=2;state.round=1n;state.planningDeadline=9999999999n;state.players=Array.from({length:6},(_,seat)=>({seat,address:seat===0?`0x${"1".repeat(40)}`:`p${seat}`,funded:true,confirmed:true,submitted:true}));
+  });
+  await page.waitForFunction(()=>globalThis.rendered,null,{timeout:7000});
+  const layout=await page.evaluate(()=>({height:document.querySelector("#panel").getBoundingClientRect().height,buttons:[...document.querySelectorAll("[data-move]")].map(button=>{const r=button.getBoundingClientRect();return{top:r.top,bottom:r.bottom,width:r.width,height:r.height};}),fits:document.documentElement.scrollWidth<=innerWidth}));
+  assert.ok(layout.height<240);assert.equal(layout.fits,true);assert.equal(layout.buttons.length,6);
+  for(const button of layout.buttons){assert.ok(button.height>=44&&button.width>=44);assert.ok(button.top>=0&&button.bottom<=844);}
+  assert.equal(await page.locator("#copy-code").isVisible(),false);
+ }finally{await page.close();}
+});

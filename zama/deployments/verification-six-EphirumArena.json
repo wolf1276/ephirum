@@ -1,0 +1,31 @@
+{
+  "address": "0x168339078Cb3A31196C732Db6252218836749f78",
+  "chainId": 11155111,
+  "response": {
+    "verificationId": "965e2597-f49d-4c85-ae91-cc5a162efe22"
+  },
+  "status": {
+    "isJobCompleted": true,
+    "verificationId": "965e2597-f49d-4c85-ae91-cc5a162efe22",
+    "jobStartTime": "2026-12-14T17:54:52Z",
+    "jobFinishTime": "2026-12-14T17:54:54Z",
+    "compilationTime": "2111",
+    "externalVerifications": {
+      "blockscout": {
+        "verificationId": "168339078cb3a31196c732db6252218836749f786b202d6f",
+        "statusUrl": "https://eth-sepolia.blockscout.com/api?module=contract&action=checkverifystatus&chainid=11155111&guid=168339078cb3a31196c732db6252218836749f786b202d6f",
+        "explorerUrl": "https://eth-sepolia.blockscout.com//address/0x168339078Cb3A31196C732Db6252218836749f78",
+        "contractApiUrl": "https://eth-sepolia.blockscout.com/api?module=contract&action=getabi&chainid=11155111&address=0x168339078Cb3A31196C732Db6252218836749f78"
+      }
+    },
+    "contract": {
+      "match": "exact_match",
+      "creationMatch": "exact_match",
+      "runtimeMatch": "exact_match",
+      "chainId": "11155111",
+      "address": "0x168339078Cb3A31196C732Db6252218836749f78",
+      "verifiedAt": "2026-12-14T17:54:55Z",
+      "matchId": "62087506"
+    }
+  }
+}

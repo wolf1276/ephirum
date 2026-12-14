@@ -1,3 +1,5 @@
+> Historical 8×8 deployment snapshot. For the separately deployed 6×6 release, owner review, live match and current test evidence, see [six-player-release.md](six-player-release.md).
+
 # Interim acceptance map — objective NOT achieved
 
 Objective: deliver the six-player Ephirum game built on Zama described in `implementation-plan.md` (owner-renamed from `migration.md`), use Gemini terminal subagents, review their artifacts and push small logical commits. Completion means an externally reproducible Sepolia match and payout, authorized private browser gameplay, deployment/source evidence, hosting, video and X publication—not simply passing local tests.

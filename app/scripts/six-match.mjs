@@ -1,10 +1,11 @@
+import { retryDecryption } from "../src/lib/zama/decryption-retry.ts";
 import { createRequire } from "node:module";
 import { Contract, keccak256 } from "ethers";
 import { ZamaSDK, MemoryStorage } from "@zama-fhe/sdk";
 import { createConfig } from "@zama-fhe/sdk/ethers";
 import { node } from "@zama-fhe/sdk/node";
 import { sepolia } from "@zama-fhe/sdk/chains";
-import { writeFileSync } from "node:fs";
+import { writeFileSync, readFileSync, existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
 export async function runMatch({journal,save,send,wallets,provider,artifact}) {
@@ -16,12 +17,14 @@ export async function runMatch({journal,save,send,wallets,provider,artifact}) {
  const chain={...sepolia,network:"https://ethereum-sepolia-rpc.publicnode.com"};
  const players=wallets.slice(1);
  const sdks=players.map(signer=>new ZamaSDK(createConfig({chains:[chain],signer,relayers:{[chain.id]:node({timeout:45_000})},storage:new MemoryStorage(),permitStorage:new MemoryStorage(),telemetry:"off",permitTTL:1})));
- const act=async(label,contract,method,args=[],signer=wallets[0])=>send(label,signer,await contract.getFunction(method).populateTransaction(...args));
- const pub=handles=>sdks[0].decryption.decryptPublicValues([...new Set(handles)]);
+ const act=async(label,contract,method,args=[],signer=(journal.browserViewsRequired ? players[0] : wallets[0]))=>send(label,signer,await contract.getFunction(method).populateTransaction(...args));
+ const pub=handles=>retryDecryption(()=>sdks[0].decryption.decryptPublicValues([...new Set(handles)]));
  const uint=value=>typeof value==="boolean"?Number(value):Number(value);
  const decrypt=async(seat,handles)=>{
-  const values=await sdks[seat].decryption.decryptValues(handles.map(encryptedValue=>({encryptedValue,contractAddress:arenaAddress})));
-  return handles.map(handle=>uint(values[handle]));
+  try {
+   const values=await retryDecryption(()=>sdks[seat].decryption.decryptValues(handles.map(encryptedValue=>({encryptedValue,contractAddress:arenaAddress}))));
+   return handles.map(handle=>uint(values[handle]));
+  } catch(error) { journal.decryptionFailure={seat,handleCount:handles.length,code:error?.code??null};save();throw error; }
  };
  try {
   // Prepare balances/operator grants before starting the finite lobby clock.
@@ -54,9 +57,10 @@ export async function runMatch({journal,save,send,wallets,provider,artifact}) {
   let state=await arena.getArena(id);
   if(Number(state.seats)!==6 || !Array.from(state.funded).every(Boolean) || !Array.from(state.confirmed).every(Boolean))throw Error("Six seats not confirmed funded");
   journal.fundedSeats=6;save();
+  const warmInputs = journal.browserViewsRequired && Number(state.phase)===0
+    ? await Promise.all(players.map((player,seat)=>sdks[seat].encrypt({contractAddress:arenaAddress,userAddress:player.address,values:[{type:"euint8",value:0n}]}))) : null;
   if(Number(state.phase)===0)await act("start-live-match",arena,"startArena",[id]);
   const authorizedViews=[];
-  let stage = "planning";
   for(let iteration=0;iteration<11;iteration++){
    state=await arena.getArena(id);
    let phase=Number(state.phase);
@@ -68,10 +72,16 @@ export async function runMatch({journal,save,send,wallets,provider,artifact}) {
    }
    const planning=await arena.getPlanningState(id), round=Number(planning.round);
    state=await arena.getArena(id);phase=Number(state.phase);
-   if(phase===2){
+   const deadlineExpired = BigInt((await provider.getBlock("latest")).timestamp) >= planning.deadline;
+   if(phase===2 && deadlineExpired) {
+    await act(`round-${round}-lock`,arena,"resolveRound",[id,round]);
+    journal.deadlineWaitRounds ??= []; if(!journal.deadlineWaitRounds.includes(round)) journal.deadlineWaitRounds.push(round); save();
+   }
+   if(phase===2 && !deadlineExpired){
     // Each signer uses only its own current position to approach the center, then attacks.
     const inputs=await Promise.all(players.map(async(_player,seat)=>{
      if(planning.submitted[seat])return null;
+     if(journal.browserViewsRequired && round===1 && warmInputs) return warmInputs[seat];
      const [snapshot]=await arena.connect(players[seat]).getView(id);
      const [x,y]=await decrypt(seat,[snapshot.ownX,snapshot.ownY]);
      const action=x<2?2:x>2?4:y<2?3:y>2?1:5;
@@ -83,9 +93,8 @@ export async function runMatch({journal,save,send,wallets,provider,artifact}) {
     await Promise.all(players.map((player,seat)=>inputs[seat]?act(`round-${round}-submit-${seat}`,arena,"submitAction",[id,BigInt(round),inputs[seat].encryptedValues[0],inputs[seat].inputProof],player):undefined));
     const submitted=await arena.getPlanningState(id);
     if(!Array.from(submitted.submitted).every(Boolean))throw Error("Missing encrypted submission");
-    if(round===1 && !journal.privateViewEvidence){
+    if(round===1 && !journal.privateViewEvidence && !journal.browserViewsRequired){
      for(const seat of [0,1]){
-      stage = `authorized-view-${seat}`;
       const [snapshot]=await arena.connect(players[seat]).getView(id);
       const handles=[snapshot.ownX,snapshot.ownY,snapshot.ownHP];
       for(let i=0;i<5;i++)handles.push(snapshot.enemyVisible[i],snapshot.enemyXOr255[i],snapshot.enemyYOr255[i]);
@@ -101,11 +110,21 @@ export async function runMatch({journal,save,send,wallets,provider,artifact}) {
       authorizedViews.push({seat,account:players[seat].address,round,own:{x:values[0],y:values[1],hp:values[2]},opponents});
      }
      const own=(await arena.connect(players[0]).getView(id))[0];
-     stage = "opponent-decrypt-denial";
      let opponentDecryptRejected=false;
      try{await decrypt(1,[own.ownX]);}catch{opponentDecryptRejected=true;}
      if(!opponentDecryptRejected)throw Error("Opponent could decrypt another player's own handle");
      journal.privateViewEvidence={authorizedViews,opponentDecryptRejected,note:"Only authorized masked snapshots; a rejection alone does not distinguish ACL denial from transport failure."};save();
+    }
+    if(journal.browserViewsRequired && !journal.browserViewsCaptured) {
+     let captured=false;
+     for(let attempt=0;attempt<30;attempt++) {
+      const path="/tmp/ephirum-six-authorized-browser.json";
+      if(existsSync(path)) { const views=JSON.parse(readFileSync(path,"utf8")); if(views.length===2 && views.every(view=>view.roomCode===journal.inviteCode)) { captured=true; break; } }
+      if(BigInt((await provider.getBlock("latest")).timestamp)>=planning.deadline-2n) break;
+      await new Promise(done=>setTimeout(done,2000));
+     }
+     if(!captured)throw Error("Browser views not captured before planning ended");
+     journal.browserViewsCaptured=true;save();
     }
     await act(`round-${round}-lock`,arena,"resolveRound",[id,round]);
    }
@@ -120,10 +139,11 @@ export async function runMatch({journal,save,send,wallets,provider,artifact}) {
    }
    if(phase===6){
     const handle=await arena.getOutcomeHandle(id),proof=await pub([handle]);
-    await act(`round-${round}-finalize`,arena,"finalizeRound",[id,round,Number(proof.clearValues[handle]),proof.decryptionProof]);
-    const next=await arena.getArena(id), nextPlanning=await arena.getPlanningState(id);
+    const finalized = await act(`round-${round}-finalize`,arena,"finalizeRound",[id,round,Number(proof.clearValues[handle]),proof.decryptionProof]);
+    const next=await arena.getArena(id,{blockTag:finalized.blockNumber}), nextPlanning=await arena.getPlanningState(id,{blockTag:finalized.blockNumber});
     journal.roundsVerified??=[];if(!journal.roundsVerified.includes(round))journal.roundsVerified.push(round);
     journal.nextState={phase:Number(next.phase),round:nextPlanning.round.toString()};save();
+    if(journal.browserViewsRequired && journal.browserViewsCaptured) { journal.liveMatch=`browser acceptance round completed; arena PreparingViews round ${nextPlanning.round}`;save();return; }
    }
   }
   state=await arena.getArena(id);

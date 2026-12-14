@@ -2,6 +2,7 @@ import { MemoryStorage, ZamaSDK } from "@zama-fhe/sdk";
 import { createConfig } from "@zama-fhe/sdk/ethers";
 import { sepolia } from "@zama-fhe/sdk/chains";
 import { web } from "@zama-fhe/sdk/web";
+import { retryDecryption } from "./decryption-retry.ts";
 import { normalizeDecryptedView } from "./view.ts";
 import type { WalletSession } from "./wallet-session";
 
@@ -50,14 +51,14 @@ export function createFheClient(ethereum: NonNullable<Ethereum>, arena: Address,
     async decryptView(handles: readonly Address[]) {
       active(); checkHandles(handles);
       return session.runPrivate(async () => {
-        const values = await sdk.decryption.decryptValues(handles.map(encryptedValue => ({ encryptedValue, contractAddress: arena })));
+        const values = await retryDecryption(() => { active(); return sdk.decryption.decryptValues(handles.map(encryptedValue => ({ encryptedValue, contractAddress: arena }))); });
         active();
         return normalizeDecryptedView(handles.map(handle => values[handle]));
       });
     },
     async publicDecrypt(handles: readonly Address[]) {
       active(); checkHandles(handles);
-      const result = await sdk.decryption.decryptPublicValues([...new Set(handles)]);
+      const result = await retryDecryption(() => { active(); return sdk.decryption.decryptPublicValues([...new Set(handles)]); });
       active();
       // Caller must verify the returned proof against the authoritative stored handles.
       return result;

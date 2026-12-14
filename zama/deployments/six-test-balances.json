@@ -1,0 +1,36 @@
+{
+  "chainId": 11155111,
+  "block": 12337699,
+  "balanceTotalEth": "0.049409911176859546",
+  "signers": [
+    {
+      "address": "0x24E7777904e3170f5D79B99c10077674344b8E9B",
+      "balanceEth": "0.037909234068002025"
+    },
+    {
+      "address": "0xA74Cc57C711A862A53b19925FbBe5316cEABE66E",
+      "balanceEth": "0.00189974692687763"
+    },
+    {
+      "address": "0x5699aCD564459b72d5773E257F6d9498E1b158c9",
+      "balanceEth": "0.001924332991731316"
+    },
+    {
+      "address": "0x3bEDB46e747717F28668946AaA4DaAC5e6B244D8",
+      "balanceEth": "0.001914611886900192"
+    },
+    {
+      "address": "0xd2fDC02166C1961b375d538EeB94a46CBA197d1E",
+      "balanceEth": "0.001923741480842444"
+    },
+    {
+      "address": "0x1858DCFa0AEf758ed797d88d9622ddDCd5da10E0",
+      "balanceEth": "0.001914930893742831"
+    },
+    {
+      "address": "0xACDD6f4D9Bc382a9b46685180699bC2b870A4F1E",
+      "balanceEth": "0.001923312928763108"
+    }
+  ],
+  "approvedInitialBudgetEth": "0.05"
+}

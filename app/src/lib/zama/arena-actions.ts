@@ -1,3 +1,4 @@
+import { clearUint8 } from "./view.ts";
 import { checkReviewedDeployment, reviewedDeployment } from "./trusted-deployment.ts";
 import type { ReviewedDeployment } from "./trusted-deployment";
 import type { BaseContract, ContractTransactionReceipt, ContractTransactionResponse, Signer } from "ethers";
@@ -95,8 +96,9 @@ export function createArenaActions(arena: BaseContract, token: BaseContract, ses
       const handle = await arena.getFunction("getOutcomeHandle").staticCall(id) as Hex;
       if (!/^0x[0-9a-fA-F]{64}$/.test(handle)) throw new Error("Invalid outcome handle");
       const proof = await publicDecrypt([handle]);
-      const outcome = proof.clearValues[handle];
-      if (typeof outcome !== "bigint" || outcome < 0n || outcome > 7n) throw new Error("Invalid outcome plaintext");
+      let outcome: number;
+      try { outcome = clearUint8(proof.clearValues[handle]); } catch { throw Error("Invalid outcome plaintext"); }
+      if (outcome > 7) throw new Error("Invalid outcome plaintext");
       hexCheck(proof.decryptionProof);
       await write(arena, "finalizeRound", [id, round, Number(outcome), proof.decryptionProof]);
     },

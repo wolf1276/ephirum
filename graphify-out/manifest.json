@@ -30,9 +30,9 @@
     "semantic_hash": ""
   },
   "app/src/ui/style.css": {
-    "mtime": 1797270345.6310077,
-    "seen": 1797270510.93016,
-    "ast_hash": "d002887379e75419dc724c2d5739a23f",
+    "mtime": 1797273723.1225305,
+    "seen": 1797274296.7950044,
+    "ast_hash": "5c79fac1745d4d547da20abad7266703",
     "semantic_hash": ""
   },
   "app/tsconfig.json": {
@@ -404,9 +404,9 @@
     "semantic_hash": ""
   },
   "app/src/lib/zama/fhe-client.ts": {
-    "mtime": 1797271046.1477427,
-    "seen": 1797271491.4777772,
-    "ast_hash": "9974ed75528eeac2619a820e9694a972",
+    "mtime": 1797272884.3695827,
+    "seen": 1797274296.7949903,
+    "ast_hash": "33739909c9925f9c741328c9ed007c6f",
     "semantic_hash": ""
   },
   "app/test/fhe-client.test.ts": {
@@ -422,15 +422,15 @@
     "semantic_hash": ""
   },
   "app/src/lib/zama/view.ts": {
-    "mtime": 1797271007.396456,
-    "seen": 1797271016.389287,
-    "ast_hash": "455a5de6c51c886f76cccf969e0c7b55",
+    "mtime": 1797273385.295406,
+    "seen": 1797274296.7949977,
+    "ast_hash": "d146d56ef1c581754b72ce0b9f70fe83",
     "semantic_hash": ""
   },
   "app/test/view.test.ts": {
-    "mtime": 1797271007.397456,
-    "seen": 1797271016.3893087,
-    "ast_hash": "822e203bf4bcab7c493ebfe13e422d3c",
+    "mtime": 1797273347.0019333,
+    "seen": 1797274296.7950196,
+    "ast_hash": "b9599da9e638e4e1725e788bbd3a7397",
     "semantic_hash": ""
   },
   "app/src/lib/zama/view-reader.ts": {
@@ -464,15 +464,15 @@
     "semantic_hash": ""
   },
   "app/src/lib/zama/arena-actions.ts": {
-    "mtime": 1797271619.5193536,
-    "seen": 1797271670.7544997,
-    "ast_hash": "730bef680bb41898a96bf78113907b1d",
+    "mtime": 1797273385.295406,
+    "seen": 1797274296.794987,
+    "ast_hash": "4c5545ee486f6c28cdb4148f0818ed22",
     "semantic_hash": ""
   },
   "app/test/arena-actions.test.ts": {
-    "mtime": 1797271619.5193536,
-    "seen": 1797271670.7545342,
-    "ast_hash": "b739a26e80a4de87aa9e338f127e598a",
+    "mtime": 1797273385.295406,
+    "seen": 1797274296.795005,
+    "ast_hash": "27d56a59bdad90fd049dfd96d6780612",
     "semantic_hash": ""
   },
   "app/test/browser/wallet.test.mjs": {
@@ -488,9 +488,9 @@
     "semantic_hash": ""
   },
   "app/test/browser/arena-view.test.mjs": {
-    "mtime": 1797270882.4197712,
-    "seen": 1797271016.389296,
-    "ast_hash": "98452a399424ae213d5588a68fb40e6b",
+    "mtime": 1797272203.7069242,
+    "seen": 1797272753.4111593,
+    "ast_hash": "6458dc44e73e6317de713d481dc1216f",
     "semantic_hash": ""
   },
   "docs/renderer-evidence.md": {
@@ -530,9 +530,9 @@
     "semantic_hash": ""
   },
   "docs/acceptance-status.md": {
-    "mtime": 1797269898.4110417,
-    "seen": 1797270038.6848404,
-    "ast_hash": "fff90da591839bb146066f3e5262e90f",
+    "mtime": 1797273020.2980962,
+    "seen": 1797274296.795071,
+    "ast_hash": "470801d777bf340a92b599c9481595a4",
     "semantic_hash": ""
   },
   "app/src/lib/zama/trusted-deployment.ts": {
@@ -620,9 +620,9 @@
     "semantic_hash": ""
   },
   "docs/deployment-review.md": {
-    "mtime": 1797269898.4130418,
-    "seen": 1797270038.6848443,
-    "ast_hash": "84f5a4b8d39fe8bc1bf0d5d2b0ebf984",
+    "mtime": 1797273020.299096,
+    "seen": 1797274296.7950752,
+    "ast_hash": "f763734bf6d09aca8d96ebbee94529a0",
     "semantic_hash": ""
   },
   "app/scripts/capture-arenas.mjs": {
@@ -824,9 +824,9 @@
     "semantic_hash": ""
   },
   "app/scripts/six-sepolia.mjs": {
-    "mtime": 1797271575.212149,
-    "seen": 1797271670.754456,
-    "ast_hash": "53e7e4fec264507634a29864b3039d0d",
+    "mtime": 1797272717.8931098,
+    "seen": 1797272753.411087,
+    "ast_hash": "d1f30abe2e5a2bed949996f76c9ed5b1",
     "semantic_hash": ""
   },
   "app/src/lib/zama/room-code.ts": {
@@ -842,9 +842,9 @@
     "semantic_hash": ""
   },
   "app/src/ui/room-panel.ts": {
-    "mtime": 1797271171.0164568,
-    "seen": 1797271491.4777925,
-    "ast_hash": "db1e6fafe1bc3ee0dc9542dc3f2f19f0",
+    "mtime": 1797273517.4835413,
+    "seen": 1797274296.7950037,
+    "ast_hash": "3a175d03880518662247be2a7bef98ee",
     "semantic_hash": ""
   },
   "app/test/room-code.test.ts": {
@@ -860,9 +860,9 @@
     "semantic_hash": ""
   },
   "app/test/browser/room-flow.test.mjs": {
-    "mtime": 1797270651.5531266,
-    "seen": 1797270652.9501925,
-    "ast_hash": "ddd478d17349c96404d6cd73935e5ff3",
+    "mtime": 1797273723.1235304,
+    "seen": 1797274296.7950084,
+    "ast_hash": "ba54e33d4783b680ec9631f84e836e5b",
     "semantic_hash": ""
   },
   "app/scripts/probe-six-fhe.mjs": {
@@ -872,15 +872,15 @@
     "semantic_hash": ""
   },
   "app/scripts/six-match.mjs": {
-    "mtime": 1797271619.5193536,
-    "seen": 1797271670.7544527,
-    "ast_hash": "3160d497114741ccfe8ae6751daa74f2",
+    "mtime": 1797274145.6440823,
+    "seen": 1797274296.7949705,
+    "ast_hash": "57c83d233968aeaac16eac9586ca4249",
     "semantic_hash": ""
   },
   "zama/deployments/sepolia-six.json": {
-    "mtime": 1797271709.674738,
-    "seen": 1797271715.7826626,
-    "ast_hash": "4d587d0ff47daf70fdcfe8f0dc5911e9",
+    "mtime": 1797274219.1829374,
+    "seen": 1797274296.7950416,
+    "ast_hash": "1684dc75d7373fd8935f03f7b22099f9",
     "semantic_hash": ""
   },
   "zama/deployments/verification-six-EphirumArena.json": {
@@ -899,6 +899,90 @@
     "mtime": 1797271215.2806506,
     "seen": 1797271491.4777362,
     "ast_hash": "4e01779c9f0ecadb37c9bf0750063d6d",
+    "semantic_hash": ""
+  },
+  "app/scripts/check-create-room-six.mjs": {
+    "mtime": 1797272821.4782026,
+    "seen": 1797274296.7949648,
+    "ast_hash": "79d0aa92fc1c6bb327ef6b6c5c6d03b7",
+    "semantic_hash": ""
+  },
+  "app/scripts/check-live-browser-six.mjs": {
+    "mtime": 1797274145.6440823,
+    "seen": 1797274296.7949684,
+    "ast_hash": "8d452805d61792f4b7eafe1bd69924d1",
+    "semantic_hash": ""
+  },
+  "app/src/lib/zama/decryption-retry.ts": {
+    "mtime": 1797272884.3695827,
+    "seen": 1797274296.7949896,
+    "ast_hash": "d8d6110c940bc689f1d001b2b4ce363a",
+    "semantic_hash": ""
+  },
+  "app/test/decryption-retry.test.ts": {
+    "mtime": 1797272884.3695827,
+    "seen": 1797274296.795011,
+    "ast_hash": "486be596ff0ead431514484816ceef30",
+    "semantic_hash": ""
+  },
+  "zama/deployments/browser-six-creation.json": {
+    "mtime": 1797272826.1341584,
+    "seen": 1797274296.795037,
+    "ast_hash": "32397feb92c226c598faca391f952daf",
+    "semantic_hash": ""
+  },
+  "zama/deployments/replay-six.json": {
+    "mtime": 1797272719.4560974,
+    "seen": 1797272753.4112236,
+    "ast_hash": "9d3ad0e720701d88a497c622d770a4d8",
+    "semantic_hash": ""
+  },
+  "zama/deployments/sepolia-six-browser.json": {
+    "mtime": 1797274219.1829374,
+    "seen": 1797274296.7950408,
+    "ast_hash": "b4fa3b646603eb38d12a2d49745eedc7",
+    "semantic_hash": ""
+  },
+  "zama/deployments/browser-six-views.json": {
+    "mtime": 1797274219.1839373,
+    "seen": 1797274296.7950382,
+    "ast_hash": "2c2478b979e41bddb6e57043ec947aab",
+    "semantic_hash": ""
+  },
+  "zama/deployments/six-test-balances.json": {
+    "mtime": 1797273801.8003514,
+    "seen": 1797274296.7950432,
+    "ast_hash": "2851ae2bff57f19504e36c7fa3178213",
+    "semantic_hash": ""
+  },
+  "docs/six-player-release.md": {
+    "mtime": 1797274219.1839373,
+    "seen": 1797274296.795084,
+    "ast_hash": "e659cfb86a8b56ff54c13262a026524a",
+    "semantic_hash": ""
+  },
+  "docs/evidence/six-bots-results-390.png": {
+    "mtime": 1797273020.299096,
+    "seen": 1797274296.795105,
+    "ast_hash": "d836818a38dff51f07f29debb0d2b7d7",
+    "semantic_hash": ""
+  },
+  "docs/evidence/six-live-view-1280.png": {
+    "mtime": 1797274219.1839373,
+    "seen": 1797274296.7951057,
+    "ast_hash": "3e28014b3bcc6ba038533443c23c6602",
+    "semantic_hash": ""
+  },
+  "docs/evidence/six-live-view-390.png": {
+    "mtime": 1797274219.1829374,
+    "seen": 1797274296.795107,
+    "ast_hash": "188b13a0643043760078dd506d3522a4",
+    "semantic_hash": ""
+  },
+  "docs/evidence/six-room-390.png": {
+    "mtime": 1797273020.299096,
+    "seen": 1797274296.7951076,
+    "ast_hash": "86b74c6759110e4cbdabe07b5b4c753e",
     "semantic_hash": ""
   }
 }

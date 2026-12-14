@@ -1,3 +1,5 @@
+> Historical 8×8 deployment snapshot. For the separately deployed 6×6 release, owner review, live match and current test evidence, see [six-player-release.md](six-player-release.md).
+
 # Sepolia deployment trust review
 
 The follow-up independent read-only review completed. It inspected the arena's token binding, escrow receipts, operator grants, payout and refund paths, recovery, and the browser transaction boundary. It identified a stale wallet dispatch window and a pending-state issue when ethers reports an explicit denial as `ACTION_REJECTED`. Both were corrected and re-reviewed.

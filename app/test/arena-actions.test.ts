@@ -81,11 +81,11 @@ test("round stages and encrypted actions bind exact arena, round and seat",async
 });
 test("outcome finalization requires exact integer domain and forwards proof for on-chain checks",async()=>{
   const f=await fixture();
-  for(const value of [0n,1n,6n,7n]) {
+  for(const value of [0n,1n,6n,7n,0,1,7,"0","7"]) {
     f.setSuccess(value);await f.actions.finalizeRound(1n,2n);
     assert.deepEqual(f.calls.at(-1),{method:"finalizeRound",args:[1n,2n,Number(value),"0x1234"]});
   }
-  for(const value of [true,1,"1",-1n,8n]) {f.setSuccess(value);await assert.rejects(f.actions.finalizeRound(1n,2n),/outcome plaintext/);}
+  for(const value of [true,1.5,"01","8",NaN,-1n,8n]) {f.setSuccess(value);await assert.rejects(f.actions.finalizeRound(1n,2n),/outcome plaintext/);}
 });
 test("lobby and global recovery require explicit transactions",async()=>{
   const f=await fixture();await f.actions.cancelExpiredLobby(1n);await f.actions.recoverInactive(1n);

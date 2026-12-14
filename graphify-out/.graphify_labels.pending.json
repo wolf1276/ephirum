@@ -1,0 +1,13 @@
+{
+  "22": "devDependencies",
+  "36": "authorized-viewer.ts",
+  "37": "ref_node_fs",
+  "53": "room-panel.ts",
+  "59": "ref_node_assert",
+  "63": "playwright",
+  "67": "game-lifecycle.test.mjs",
+  "74": "room-flow.test.mjs",
+  "76": "scripts",
+  "77": "escrow-security.test.ts",
+  "80": "check-live-browser-six.mjs"
+}

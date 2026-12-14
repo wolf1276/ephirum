@@ -105,7 +105,8 @@ test("six by six WebGL scene has exactly 36 tiles and retains privacy cleanup", 
       const hidden = () => [1,2,3,4,5].map(seat => ({seat,visible:false}));
       const view = {seat:0,round:1n,own:{x:3,y:3,hp:3},opponents:hidden()};
       view.opponents[0] = {seat:1,visible:true,x:4,y:3};
-      renderer.render(view);
+      renderer.render(view, {ownSkin:5});
+      const selectedSkin = renderer.ownCharacter.skin % 6;
       const first = renderer.charactersGroup.children.length;
       const removed = renderer.opponents.get(1);
       renderer.render({...view,opponents:hidden()});
@@ -122,10 +123,11 @@ test("six by six WebGL scene has exactly 36 tiles and retains privacy cleanup", 
       const invalidCleared = renderer.charactersGroup.children.length === 0;
       const label = container.querySelector("canvas").getAttribute("aria-label");
       renderer.dispose(); renderer.dispose();
-      return {first,second,detached,cleared,tiles,dead,rejected,invalidCleared,label,canvasCount:container.querySelectorAll("canvas").length};
+      return {selectedSkin,first,second,detached,cleared,tiles,dead,rejected,invalidCleared,label,canvasCount:container.querySelectorAll("canvas").length};
     });
     assert.equal(evidence.first,2); assert.equal(evidence.second,1);
     assert.equal(evidence.detached,true); assert.equal(evidence.cleared,true);
+    assert.equal(evidence.selectedSkin,5);
     assert.equal(evidence.tiles,36); assert.equal(evidence.dead,0);
     assert.equal(evidence.rejected,true); assert.equal(evidence.invalidCleared,true);
     assert.match(evidence.label,/6 by 6/); assert.equal(evidence.canvasCount,0);

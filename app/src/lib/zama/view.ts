@@ -31,12 +31,19 @@ export function decodeAuthorizedView(seat: number, round: bigint, values: readon
   return Object.freeze({ seat, round, own: Object.freeze({ x, y, hp }), opponents: Object.freeze(opponents) });
 }
 
-/** The SDK returns bools for visibility and bigints for encrypted uint8 fields. */
+/** Normalize only canonical uint8 representations, never general JavaScript coercions. */
+export function clearUint8(value: unknown): number {
+  if (typeof value === "string" && /^(0|[1-9][0-9]{0,2})$/.test(value)) value = BigInt(value);
+  if (typeof value === "number" && Number.isInteger(value) && value >= 0 && value <= 255) return value;
+  if (typeof value === "bigint" && value >= 0n && value <= 255n) return Number(value);
+  throw Error("Invalid uint8 view plaintext");
+}
+
+/** SDK transports may return small integers as numbers, bigints or canonical decimal strings. */
 export function normalizeDecryptedView(values: readonly unknown[]): number[] {
   if (values.length !== 18) throw Error("Invalid decrypted snapshot length");
   return values.map((value, index) => {
     if (index >= 3 && index % 3 === 0 && typeof value === "boolean") return Number(value);
-    if (typeof value !== "bigint" || value < 0n || value > 255n) throw Error("Invalid uint8 view plaintext");
-    return Number(value);
+    return clearUint8(value);
   });
 }

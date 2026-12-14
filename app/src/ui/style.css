@@ -2741,8 +2741,18 @@ body.ephirum-shell, body.ephirum-shell * { font-family:var(--pixel); }
 .ep-room-panel p { line-height:1.5; }
 .ep-room-screen:has(.ep-room-canvas:not([hidden])) .ep-room-panel { position:fixed; bottom:8px; left:50%; transform:translateX(-50%); margin:0; padding:10px; max-height:42dvh; overflow:auto; }
 .ep-room-screen:has(.ep-room-canvas:not([hidden])) .room-entry,
-.ep-room-screen:has(.ep-room-canvas:not([hidden])) #room-wallet,
+.ep-room-screen:has(.ep-room-canvas:not([hidden])) #room-wallet > p,
 .ep-room-screen:has(.ep-room-canvas:not([hidden])) h2 { display:none; }
 .ep-room-back { padding:10px 14px; min-height:44px; background:#181a22; color:white; border:1px solid #96794b; border-radius:8px; }
 .ep-room-panel :focus-visible { outline:3px solid #ffcf80; outline-offset:2px; }
 .player-name-row[hidden], .player-name-label[hidden] { display:none; }
+
+.ep-room-screen:has(.ep-room-canvas:not([hidden])) #room-details { display:flex; align-items:center; justify-content:space-between; gap:10px; }
+.ep-room-screen:has(.ep-room-canvas:not([hidden])) #room-details output { font-size:16px; line-height:1.2; }
+.ep-room-screen:has(.ep-room-canvas:not([hidden])) #copy-code,
+.ep-room-screen:has(.ep-room-canvas:not([hidden])) #copy-invite { display:none; }
+.ep-room-screen:has(.ep-room-canvas:not([hidden])) #room-seats,
+.ep-room-screen:has(.ep-room-canvas:not([hidden])) #room-status,
+.ep-room-screen:has(.ep-room-canvas:not([hidden])) #room-round { font:500 12px/1.4 system-ui,sans-serif; letter-spacing:0; margin:5px 0; }
+.ep-room-screen:has(.ep-room-canvas:not([hidden])) .room-actions { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:4px; }
+.ep-room-screen:has(.ep-room-canvas:not([hidden])) .room-actions button { min-width:0; min-height:44px; margin:0; padding:6px 2px; font-size:10px; letter-spacing:0; }

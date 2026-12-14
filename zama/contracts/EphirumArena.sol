@@ -12,6 +12,7 @@ import {EncryptedCombat} from "./EncryptedCombat.sol";
 /// @notice Six-player confidential arena with staged rules and proof-verified settlement.
 contract EphirumArena is ZamaEthereumConfig, ReentrancyGuard {
     uint8 public constant PLAYER_COUNT = 6;
+    uint8 public constant BOARD_SIZE = 6;
     uint64 public constant ENTRY_AMOUNT = 10_000_000;
     uint256 public constant LOBBY_WINDOW = 15 minutes;
     uint256 public constant INACTIVITY_WINDOW = 24 hours;
@@ -167,6 +168,8 @@ contract EphirumArena is ZamaEthereumConfig, ReentrancyGuard {
 
     function startArena(uint256 id) external {
         Arena storage arena = _arena(id);
+        // Concurrent automatic starters must never re-randomize an existing match.
+        if (arena.phase >= Phase.Planning) return;
         if (arena.phase != Phase.Lobby) revert InvalidPhase();
         if (block.timestamp >= arena.deadline) revert Deadline();
         if (arena.seats != PLAYER_COUNT) revert NotFunded();
@@ -179,9 +182,9 @@ contract EphirumArena is ZamaEthereumConfig, ReentrancyGuard {
         FHE.allowThis(arena.waitAction);
         for (uint8 i; i < PLAYER_COUNT; ++i) {
             uint8 column = i % 3;
-            uint8 width = column == 2 ? 4 : 2;
-            arena.x[i] = FHE.add(FHE.randEuint8(width), column * 2);
-            arena.y[i] = FHE.add(FHE.randEuint8(4), i < 3 ? uint8(0) : uint8(4));
+            // Six disjoint regions cover 0..5; bounded RNG uses power-of-two ranges.
+            arena.x[i] = FHE.add(FHE.randEuint8(2), column * 2);
+            arena.y[i] = FHE.add(FHE.randEuint8(i < 3 ? uint8(4) : uint8(2)), i < 3 ? uint8(0) : uint8(4));
             // Keep per-seat HP handles distinct; never share ACL-granted trivial constants.
             arena.hp[i] = FHE.add(FHE.sub(arena.x[i], arena.x[i]), 3);
             FHE.allowThis(arena.x[i]);

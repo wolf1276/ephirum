@@ -3,7 +3,7 @@ import { AbiCoder, type BigNumberish } from "ethers";
 export const PLAYER_COUNT = 6;
 export const INITIAL_HP = 3;
 export const MIN_COORD = 0;
-export const MAX_COORD = 7;
+export const MAX_COORD = 5;
 export const MAX_VALID_ACTION = 5;
 export const ATTACK_ACTION = 5;
 export const ATTACK_RANGE = 1;
@@ -412,9 +412,9 @@ function validateInitialSpawns(state: WorldState): void {
     const { x, y, hp } = state[seat];
     const column = seat % 3;
     const minX = column * 2;
-    const maxX = column === 2 ? 7 : minX + 1;
+    const maxX = minX + 1;
     const minY = seat < 3 ? 0 : 4;
-    const maxY = seat < 3 ? 3 : 7;
+    const maxY = seat < 3 ? 3 : 5;
 
     assert(
       x >= minX && x <= maxX,

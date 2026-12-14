@@ -64,9 +64,9 @@ describe("Six-player encrypted start and recovery (local mocks)", function () {
       positions.push([x, y]);
       const column = i % 3;
       expect(x).to.be.gte(BigInt(column * 2));
-      expect(x).to.be.lt(BigInt(column === 2 ? 8 : column * 2 + 2));
+      expect(x).to.be.lt(BigInt(column * 2 + 2));
       expect(y).to.be.gte(BigInt(i < 3 ? 0 : 4));
-      expect(y).to.be.lt(BigInt(i < 3 ? 4 : 8));
+      expect(y).to.be.lt(BigInt(i < 3 ? 4 : 6));
       expect(hp).to.equal(3n);
       tiles.add(`${x},${y}`);
       for (const intruder of [players[(i + 1) % 6], outsider]) {
@@ -105,7 +105,7 @@ describe("Six-player encrypted start and recovery (local mocks)", function () {
     }
     await expect(arena.prepareView(1, 0)).to.be.revertedWithCustomError(arena, "InvalidPhase");
     await expect(arena.connect(outsider).getFunction("getSpawnView")(1)).to.be.revertedWithCustomError(arena, "NotEntitled");
-    await expect(arena.startArena(1)).to.be.revertedWithCustomError(arena, "InvalidPhase");
+    expect((await (await arena.startArena(1)).wait())!.logs.length).to.equal(0);
     await expect(arena.cancelExpiredLobby(1)).to.be.revertedWithCustomError(arena, "InvalidPhase");
     await expect(arena.claimRefund(1)).to.be.revertedWithCustomError(arena, "InvalidPhase");
   });

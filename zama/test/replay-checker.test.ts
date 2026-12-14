@@ -88,8 +88,8 @@ function stepMove(pre: readonly Triple[], actions: readonly number[]): Array<[nu
     if (hp === 0) return [x, y];
     const action = actions[seat];
     if (action === 1) return [x, y > 0 ? y - 1 : 0];
-    if (action === 2) return [x < 7 ? x + 1 : 7, y];
-    if (action === 3) return [x, y < 7 ? y + 1 : 7];
+    if (action === 2) return [x < 5 ? x + 1 : 5, y];
+    if (action === 3) return [x, y < 5 ? y + 1 : 5];
     if (action === 4) return [x > 0 ? x - 1 : 0, y];
     return [x, y];
   });
@@ -370,10 +370,10 @@ describe("Postgame replay checker (unit proof plumbing with mock ReplayReader â€
       const spawns: Triple[] = [
         [0, 0, 3], // seat 0: col 0 [0..1], y [0..3]
         [2, 0, 3], // seat 1: col 1 [2..3], y [0..3]
-        [7, 0, 3], // seat 2: col 2 [4..7], y [0..3] (corner bounds check)
-        [0, 7, 3], // seat 3: col 0 [0..1], y [4..7] (corner bounds check)
-        [2, 7, 3], // seat 4: col 1 [2..3], y [4..7]
-        [7, 7, 3], // seat 5: col 2 [4..7], y [4..7] (corner bounds check)
+        [5, 0, 3], // seat 2: col 2 [4..7], y [0..3] (corner bounds check)
+        [0, 5, 3], // seat 3: col 0 [0..1], y [4..7] (corner bounds check)
+        [2, 5, 3], // seat 4: col 1 [2..3], y [4..7]
+        [5, 5, 3], // seat 5: col 2 [4..7], y [4..7] (corner bounds check)
       ];
       // Round 1: seat 0 moves west/north clamped at (0,0) via north(1); seat 1 moves west(4) to (1,0) adjacent to seat 0;
       // seat 2 moves east(2) clamped at (7,0); seat 3 moves west(4) clamped at (0,7); seat 4 moves west(4) to (1,7);

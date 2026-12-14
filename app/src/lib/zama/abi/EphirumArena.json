@@ -476,6 +476,19 @@
   },
   {
     "inputs": [],
+    "name": "BOARD_SIZE",
+    "outputs": [
+      {
+        "internalType": "uint8",
+        "name": "",
+        "type": "uint8"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [],
     "name": "ENTRY_AMOUNT",
     "outputs": [
       {

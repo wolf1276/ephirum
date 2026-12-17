@@ -48,6 +48,20 @@ test("public terminal outcomes agree with phase and prize status",async()=>{
   }
   assert.match(describePublicResult(await readPublicArena(fixture().arena,1n)),/No terminal result/);
 });
+test("an arena ID that does not exist reports a missing arena; other RPC failures stay generic",async()=>{
+  const f=fixture();
+  const reverted={getFunction:(name:string)=>({staticCall:async()=>{
+    if(name==="getArena") throw Object.assign(new Error("execution reverted: InvalidArena()"),{revert:{name:"InvalidArena"}});
+    return {};
+  }})} as unknown as BaseContract;
+  await assert.rejects(readPublicArena({...f.arena,...reverted} as BaseContract,2n),(error:unknown)=>
+    (error as {code?:unknown}).code==="ARENA_MISSING" && /Arena 2 does not exist/.test((error as Error).message));
+  const network={runner:f.arena.runner,getFunction:(name:string)=>({staticCall:async()=>{
+    if(name==="getArena") throw new Error("network down");
+    return {};
+  }})} as unknown as BaseContract;
+  await assert.rejects(readPublicArena(network,2n),(error:unknown)=>(error as Error).message==="network down" && (error as {code?:unknown}).code===undefined);
+});
 test("invalid arena IDs and missing provider fail before RPC",async()=>{
   const f=fixture();await assert.rejects(readPublicArena(f.arena,0n),/ID/);
   await assert.rejects(readPublicArena({} as BaseContract,1n),/provider/);assert.equal(f.calls.length,0);

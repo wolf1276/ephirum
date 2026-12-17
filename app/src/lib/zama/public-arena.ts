@@ -12,13 +12,26 @@ export interface PublicArena {
   readonly players: readonly Readonly<{seat:number;address:string;funded:boolean;confirmed:boolean;refunded:boolean;submitted:boolean}>[];
 }
 
+/** Error for a well-formed arena ID that does not exist on this deployment yet (the contract reverts InvalidArena). */
+function missingArenaError(id: bigint): Error {
+  return Object.assign(new Error(`Arena ${id} does not exist on this Sepolia deployment yet. Enter an existing arena ID.`), { code: "ARENA_MISSING" });
+}
+
+function isInvalidArenaRevert(error: unknown): boolean {
+  const e = error as { revert?: { name?: unknown }; message?: unknown } | null;
+  return e?.revert?.name === "InvalidArena" || /InvalidArena/.test(String(e?.message ?? ""));
+}
+
 /** All reads use one block; this contains public metadata only, never view/world handles. */
 export async function readPublicArena(arena: BaseContract, id: bigint): Promise<PublicArena> {
   if(id<1n || id >= (1n<<256n)) throw new Error("Invalid arena ID");
   if(!arena.runner?.provider) throw new Error("Trusted provider required");
   const block=await arena.runner.provider.getBlockNumber();
   const overrides={blockTag:block};
-  const state=await arena.getFunction("getArena").staticCall(id,overrides);
+  const state=await arena.getFunction("getArena").staticCall(id,overrides).catch((error: unknown)=>{
+    if(isInvalidArenaRevert(error)) throw missingArenaError(id);
+    throw error;
+  });
   const planning=await arena.getFunction("getPlanningState").staticCall(id,overrides);
   const result=await arena.getFunction("getResult").staticCall(id,overrides);
   if(typeof state.phase!=="bigint" || state.phase<0n || state.phase>8n || typeof state.seats!=="bigint" || state.seats<0n || state.seats>6n ||

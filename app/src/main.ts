@@ -775,10 +775,12 @@ refreshPublic.addEventListener("click", async () => {
           `Seat ${player.seat}: ${player.address} | funded ${player.funded} | confirmed ${player.confirmed} | submitted ${player.submitted} | refunded ${player.refunded}`,
       ),
     ].join("\n");
-  } catch {
+  } catch (error) {
     if (version === publicVersion && selection === arenaId.value)
       publicState.textContent =
-        "Public arena unavailable. Check configuration, arena ID and RPC; no private fallback is shown.";
+        error instanceof Error && (error as Error & { code?: unknown }).code === "ARENA_MISSING"
+          ? error.message
+          : "Public arena unavailable. Check configuration, arena ID and RPC; no private fallback is shown.";
   } finally {
     refreshPublic.disabled = !config;
   }

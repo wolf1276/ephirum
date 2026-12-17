@@ -11,7 +11,8 @@
     "test:browser": "npm run build && node --test --test-concurrency=1 test/browser/*.test.mjs",
     "match:server": "node --experimental-transform-types --env-file-if-exists=server/.env server/index.ts",
     "screenshots": "npm run build && node scripts/capture-screenshots.mjs",
-    "build:appwrite": "node appwrite/build.mjs"
+    "build:appwrite": "node appwrite/build.mjs",
+    "capture:arenas": "node scripts/capture-arenas.mjs"
   },
   "dependencies": {
     "@zama-fhe/sdk": "3.9.2",

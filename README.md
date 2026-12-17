@@ -76,6 +76,7 @@ npm --prefix app test
 npm --prefix app run build
 npm --prefix app exec -- playwright install chromium
 npm --prefix app run test:browser
+npm --prefix app run capture:arenas   # regenerates public/arenas/*.png; needs the Chromium install above
 npm --prefix app run build:appwrite
 
 npm --prefix zama ci

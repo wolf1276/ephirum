@@ -38,10 +38,20 @@ async function main() {
       preview: { host: "127.0.0.1", port: 0, strictPort: true },
     });
     const base = `http://127.0.0.1:${server.httpServer.address().port}`;
-    browser = await chromium.launch({
-      headless: true,
-      args: ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"],
-    });
+    try {
+      browser = await chromium.launch({
+        headless: true,
+        args: ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"],
+      });
+    } catch (error) {
+      if (/Executable doesn't exist/.test(String(error?.message))) {
+        throw new Error(
+          "Playwright Chromium is not installed. Run `npx playwright install chromium` in the app folder, then run `npm run capture:arenas` again.",
+          { cause: error },
+        );
+      }
+      throw error;
+    }
 
     const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
     await page.goto(`${base}/scene.js`);
@@ -87,4 +97,11 @@ async function main() {
   }
 }
 
-await main();
+await main().catch((error) => {
+  if (error instanceof Error && error.cause && /Executable doesn't exist/.test(String(error.cause.message))) {
+    console.error(error.message);
+    process.exitCode = 1;
+    return;
+  }
+  throw error;
+});
